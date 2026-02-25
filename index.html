@@ -1,0 +1,1834 @@
+<!DOCTYPE html>
+<html lang="de">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vital Workflow - Gesunde Mitarbeitende. Starke Unternehmen</title>
+    <meta name="description"
+        content="Vital Workflow – Die Intelligenzschicht für betriebliches Gesundheitsmanagement. Senke Fehlzeiten messbar mit unserer KI-gestützten B2B-Plattform.">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="favicon.png">
+    <link rel="shortcut icon" href="favicon-32.png">
+
+    <!-- 
+      HINWEIS FÜR GITHUB:
+      Du kannst die Schriftarten-Links hier lassen oder lokal einbinden.
+      Für Performance ist Google Fonts (CDN) völlig okay.
+    -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:ital,wght@0,600;0,700;1,400&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/style.css?v=4">
+    </style>
+</head>
+
+<body>
+
+    <!-- Header Navigation -->
+    <header id="header">
+        <div class="container nav-container">
+            <a href="index.html#hero" class="logo">VitalWorkflow</a>
+            <nav class="nav-links">
+                <a href="#how">Warum?</a>
+                <a href="#science">Wie?</a>
+                <a href="#pricing">Angebot</a>
+                <a href="#faq">FAQ</a>
+            </nav>
+            <div class="nav-actions">
+                <a href="https://calendly.com/service-vital-workflow" class="btn btn-primary" target="_blank"
+                    rel="noopener noreferrer">Pilotpartner werden</a>
+
+                <!-- Hamburger Button -->
+                <button class="hamburger-btn" aria-label="Menu">
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                </button>
+            </div>
+
+            <!-- Mobile Menu Overlay -->
+            <div class="mobile-menu-overlay">
+                <div class="mobile-menu-content">
+                    <nav class="mobile-nav-links">
+                        <a href="#how">Warum?</a>
+                        <a href="#science">Wie?</a>
+                        <a href="#pricing">Angebot</a>
+                        <a href="#faq">FAQ</a>
+                        <a href="https://calendly.com/service-vital-workflow" class="btn btn-primary mobile-cta"
+                            target="_blank" rel="noopener noreferrer" style="margin-top: 20px;">Pilotpartner werden</a>
+                    </nav>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="hero">
+        <div class="hero-bg">
+            <img src="assets/images/hero-bg.jpg" alt="Hero Background" class="hero-bg-img">
+            <div class="hero-bg-overlay"></div>
+            <svg class="hero-bg-circle" width="900" height="900" viewBox="0 0 900 900" fill="none"
+                xmlns="http://www.w3.org/2000/svg" style="position:absolute;left:0;top:0;">
+                <circle cx="450" cy="450" r="440" stroke="white" stroke-width="2" opacity="0.5" />
+            </svg>
+        </div>
+        <div class="container hero-content">
+            <h1 class="hero-title">
+                Versäumnis Reduktion<br>und Prävention</h1>
+            <p class="hero-sub-text">Für ihr Unternehmen um bis zu
+                <span>32%</span>
+                durch wearable-basierte Gesundheitsförderung.
+            </p>
+            <div class="hero-cta-group">
+                <a href="#science" class="btn btn-glass-hero">Download App</a>
+                <a href="https://calendly.com/service-vital-workflow" class="btn btn-glass-hero" target="_blank"
+                    rel="noopener noreferrer">Kostenloses Erstgespräch</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- How it Works Section -->
+    <section class="section-padding steps-section" id="how">
+        <div class="container">
+            <div class="section-header fade-in-up">
+                <h2>Die Marie Antoinette für dein betriebliches Gesundheitsmanagement</h2>
+            </div>
+
+            <!-- Der wirtschaftliche Teufelskreis (New Orbit Design) -->
+            <div class="cycle-orbit-wrapper">
+                <!-- Background Ring (Decorative) -->
+                <div class="orbit-ring-bg"></div>
+
+                <!-- Lightning Overlay -->
+                <svg class="orbit-lightning-svg" viewBox="0 0 900 440" preserveAspectRatio="none">
+                    <defs>
+                        <filter id="glowBlur">
+                            <feGaussianBlur stdDeviation="4" result="coloredBlur" />
+                            <feMerge>
+                                <feMergeNode in="coloredBlur" />
+                                <feMergeNode in="SourceGraphic" />
+                            </feMerge>
+                        </filter>
+                    </defs>
+                    <!-- Path 1: Top (Center 450,220 -> 450,70) -->
+                    <path id="bolt-1" class="lightning-bolt" d="M 450,220 L 440,180 L 460,150 L 445,110 L 450,70"
+                        stroke="#22d3ee" stroke-width="3" fill="none" opacity="0" />
+
+                    <!-- Path 2: Right (Center 450,220 -> 735,220) -->
+                    <path id="bolt-2" class="lightning-bolt" d="M 450,220 L 520,210 L 580,235 L 650,205 L 735,220"
+                        stroke="#22d3ee" stroke-width="3" fill="none" opacity="0" />
+
+                    <!-- Path 3: Bottom (Center 450,220 -> 450,370) -->
+                    <path id="bolt-3" class="lightning-bolt" d="M 450,220 L 460,260 L 440,300 L 455,340 L 450,370"
+                        stroke="#22d3ee" stroke-width="3" fill="none" opacity="0" />
+
+                    <!-- Path 4: Left (Center 450,220 -> 165,220) -->
+                    <path id="bolt-4" class="lightning-bolt" d="M 450,220 L 380,230 L 320,205 L 250,235 L 165,220"
+                        stroke="#22d3ee" stroke-width="3" fill="none" opacity="0" />
+
+                    <!-- Connections (Rim Bolts) -->
+                    <!-- 1 to 2 (Top to Right) -->
+                    <path id="bolt-conn-1-2" class="lightning-bolt connection-bolt"
+                        d="M 450,70 L 520,90 L 580,120 L 660,160 L 735,220" stroke="#22d3ee" stroke-width="2"
+                        fill="none" opacity="0" />
+
+                    <!-- 2 to 3 (Right to Bottom) -->
+                    <path id="bolt-conn-2-3" class="lightning-bolt connection-bolt"
+                        d="M 735,220 L 700,280 L 640,320 L 550,350 L 450,370" stroke="#22d3ee" stroke-width="2"
+                        fill="none" opacity="0" />
+
+                    <!-- 3 to 4 (Bottom to Left) -->
+                    <path id="bolt-conn-3-4" class="lightning-bolt connection-bolt"
+                        d="M 450,370 L 380,350 L 300,310 L 220,260 L 165,220" stroke="#22d3ee" stroke-width="2"
+                        fill="none" opacity="0" />
+
+                    <!-- 4 to 1 (Left to Top) -->
+                    <path id="bolt-conn-4-1" class="lightning-bolt connection-bolt"
+                        d="M 165,220 L 200,160 L 260,110 L 350,80 L 450,70" stroke="#22d3ee" stroke-width="2"
+                        fill="none" opacity="0" />
+                </svg>
+
+                <!-- Central Core -->
+                <div class="orbit-core">
+                    <div class="core-glare"></div>
+                    <span class="core-label">Der<br>Teufelskreis</span>
+                </div>
+
+                <!-- 4 Orbiting Steps -->
+                <!-- Step 1: Stress -->
+                <div class="cycle-step step-1" data-index="1">
+                    <div class="step-glass">
+                        <span class="step-number">01</span>
+                        <h4 class="step-title">47% Stress</h4>
+                        <p class="step-desc">Mitarbeiter fühlen sich ausgebrannt.</p>
+                    </div>
+                </div>
+
+                <!-- Step 2: Fehltage -->
+                <div class="cycle-step step-2" data-index="2">
+                    <div class="step-glass">
+                        <span class="step-number">02</span>
+                        <h4 class="step-title">20 Fehltage</h4>
+                        <p class="step-desc">Hoher Krankenstand belastet Teams.</p>
+                    </div>
+                </div>
+
+                <!-- Step 3: Kosten -->
+                <div class="cycle-step step-3" data-index="3">
+                    <div class="step-glass">
+                        <span class="step-number">03</span>
+                        <h4 class="step-title">200 Mrd. €</h4>
+                        <p class="step-desc">Volkswirtschaftlicher Schaden.</p>
+                    </div>
+                </div>
+
+                <!-- Step 4: Fluktuation -->
+                <div class="cycle-step step-4" data-index="4">
+                    <div class="step-glass">
+                        <span class="step-number">04</span>
+                        <h4 class="step-title">Fluktuation</h4>
+                        <p class="step-desc">Wissen und Talente gehen verloren.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Vorteile Grid -->
+            <div class="benefits-grid fade-in-up stagger-2">
+                <div class="benefit-card">
+                    <h3>Dein hyperindividualisiertes KI-Coaching</h3>
+                    <div class="benefit-plus">+</div>
+                    <p>Dein persönlicher Coach hat alles im Überblick, betreut, berät und motiviert dich und das Beste
+                        er ist maximal einen Handgriff entfernt.</p>
+                </div>
+                <div class="benefit-card">
+                    <h3>DATENSCHUTZ nicht nur grossgeschrieben ausserdem umgesetzt</h3>
+                    <div class="benefit-plus">+</div>
+                    <p>Konsequente Umsetzung der DSGVO/revDSG & KI Verordnungen, um ein maximales Benutzererlebnis mit
+                        maximaler Sicherheit zu gewährleisten.</p>
+                </div>
+                <div class="benefit-card">
+                    <h3>Deine Leistung, dein Wearable</h3>
+                    <div class="benefit-plus">+</div>
+                    <p>Dein Health-Profile dank allumfassender Wearable-Anbindung, Weekly-Checkups und ausführlicher
+                        (freiwilliger) Anamnese.</p>
+                </div>
+                <div class="benefit-card">
+                    <h3>Belohnungen, die DIR gut tun</h3>
+                    <div class="benefit-plus">+</div>
+                    <p>Dein Standort? Wir geben unser Bestes, die attraktivsten Benefits in deiner Umgebung
+                        bereitzustellen.</p>
+                </div>
+            </div>
+
+            <!-- Impact Stories Grid (New Section) -->
+            <div class="impact-section fade-in-up stagger-3">
+                <div class="impact-grid">
+                    <!-- Card 1 -->
+                    <div class="impact-card">
+                        <div class="impact-card-image" style="background-image: url('assets/images/impact-1.jpg');">
+                        </div>
+                        <div class="impact-card-content">
+                            <h3>Befreit von chronischem Stress in Wochen</h3>
+
+                            <div class="impact-row">
+                                <span class="impact-label">Signale</span>
+                                <span class="impact-value">Hoher Ruhepuls, Schlafstörungen, emotionale
+                                    Erschöpfung</span>
+                            </div>
+
+                            <div class="impact-divider">
+                                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2">
+                                    <path d="M12 5v14M19 12l-7 7-7-7" />
+                                </svg>
+                            </div>
+
+                            <div class="impact-row">
+                                <span class="impact-label">Empfehlung</span>
+                                <span class="impact-value">Gezielte Atemübungen, Schlafhygiene-Coaching & Pacing</span>
+                            </div>
+
+                            <div class="impact-divider">
+                                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2">
+                                    <path d="M12 5v14M19 12l-7 7-7-7" />
+                                </svg>
+                            </div>
+
+                            <div class="impact-row result-row">
+                                <span class="impact-label">Resultate</span>
+                                <span class="impact-value">Tieferer Schlaf, mehr Energie & mentale Klarheit</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Card 2 -->
+                    <div class="impact-card">
+                        <div class="impact-card-image" style="background-image: url('assets/images/impact-2.jpg');">
+                        </div>
+                        <div class="impact-card-content">
+                            <h3>Verbesserte Herz-Kreislauf Gesundheit</h3>
+
+                            <div class="impact-row">
+                                <span class="impact-label">Signale</span>
+                                <span class="impact-value">Niedrige HRV, unregelmäßiger Blutdruck, Müdigkeit</span>
+                            </div>
+
+                            <div class="impact-divider">
+                                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2">
+                                    <path d="M12 5v14M19 12l-7 7-7-7" />
+                                </svg>
+                            </div>
+
+                            <div class="impact-row">
+                                <span class="impact-label">Empfehlung</span>
+                                <span class="impact-value">Zone-2 Training, Omega-3 Optimierung & Stressreduktion</span>
+                            </div>
+
+                            <div class="impact-divider">
+                                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2">
+                                    <path d="M12 5v14M19 12l-7 7-7-7" />
+                                </svg>
+                            </div>
+
+                            <div class="impact-row result-row">
+                                <span class="impact-label">Resultate</span>
+                                <span class="impact-value">Stabile Herzfrequenz, gesteigerte Ausdauer & Vitalität</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Card 3 -->
+                    <div class="impact-card">
+                        <div class="impact-card-image" style="background-image: url('assets/images/impact-3.jpg');">
+                        </div>
+                        <div class="impact-card-content">
+                            <h3>Stoffwechsel & Gewicht im Griff</h3>
+
+                            <div class="impact-row">
+                                <span class="impact-label">Signale</span>
+                                <span class="impact-value">Blutzuckerschwankungen, Heißhunger, Energieabfall nach
+                                    Essen</span>
+                            </div>
+
+                            <div class="impact-divider">
+                                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2">
+                                    <path d="M12 5v14M19 12l-7 7-7-7" />
+                                </svg>
+                            </div>
+
+                            <div class="impact-row">
+                                <span class="impact-label">Empfehlung</span>
+                                <span class="impact-value">Glukose-Hack Spaziergänge, Protein-Priorisierung &
+                                    Intervallfasten</span>
+                            </div>
+
+                            <div class="impact-divider">
+                                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2">
+                                    <path d="M12 5v14M19 12l-7 7-7-7" />
+                                </svg>
+                            </div>
+
+                            <div class="impact-row result-row">
+                                <span class="impact-label">Resultate</span>
+                                <span class="impact-value">Konstantes Energielevel, Wohlfühlgewicht & kein
+                                    Heißhunger</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Card 4: Sleep & Regeneration -->
+                    <div class="impact-card">
+                        <div class="impact-card-image" style="background-image: url('assets/images/impact-4.jpg');">
+                        </div>
+                        <div class="impact-card-content">
+                            <h3>Neue Energie & mentaler Fokus</h3>
+
+                            <div class="impact-row">
+                                <span class="impact-label">Signale</span>
+                                <span class="impact-value">Konzentrationsfehler, Gereiztheit & Mittagstief durch
+                                    schlechten Schlaf</span>
+                            </div>
+
+                            <div class="impact-divider">
+                                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2">
+                                    <path d="M12 5v14M19 12l-7 7-7-7" />
+                                </svg>
+                            </div>
+
+                            <div class="impact-row">
+                                <span class="impact-label">Empfehlung</span>
+                                <span class="impact-value">Schlaf-Hygiene-Coaching, Tiefschlaf-Analyse &
+                                    Erholungs-Tracking</span>
+                            </div>
+
+                            <div class="impact-divider">
+                                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2">
+                                    <path d="M12 5v14M19 12l-7 7-7-7" />
+                                </svg>
+                            </div>
+
+                            <div class="impact-row result-row">
+                                <span class="impact-label">Resultate</span>
+                                <span class="impact-value">Höhere kognitive Leistung, stabiles Immunsystem &
+                                    ausgeglichene Stimmung</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Card 5: Employer Branding -->
+                    <div class="impact-card">
+                        <div class="impact-card-image" style="background-image: url('assets/images/impact-5.jpg');">
+                        </div>
+                        <div class="impact-card-content">
+                            <h3>Top-Talente gewinnen & halten</h3>
+
+                            <div class="impact-row">
+                                <span class="impact-label">Signale</span>
+                                <span class="impact-value">Hohe Fluktuation, Fachkräftemangel & geringe
+                                    Mitarbeiterbindung</span>
+                            </div>
+
+                            <div class="impact-divider">
+                                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2">
+                                    <path d="M12 5v14M19 12l-7 7-7-7" />
+                                </svg>
+                            </div>
+
+                            <div class="impact-row">
+                                <span class="impact-label">Empfehlung</span>
+                                <span class="impact-value">Modernes BGM als Benefit, Steuerfreie Sachbezüge & "Caring
+                                    Company" Image</span>
+                            </div>
+
+                            <div class="impact-divider">
+                                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2">
+                                    <path d="M12 5v14M19 12l-7 7-7-7" />
+                                </svg>
+                            </div>
+
+                            <div class="impact-row result-row">
+                                <span class="impact-label">Resultate</span>
+                                <span class="impact-value">40% geringere Fluktuation & gesteigerte Attraktivität für
+                                    Bewerber</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Card 6: Team Spirit -->
+                    <div class="impact-card">
+                        <div class="impact-card-image" style="background-image: url('assets/images/impact-6.jpg');">
+                        </div>
+                        <div class="impact-card-content">
+                            <h3>Ein starkes & motiviertes Team</h3>
+
+                            <div class="impact-row">
+                                <span class="impact-label">Signale</span>
+                                <span class="impact-value">Geringer Zusammenhalt, Isolation im Home-Office & fehlende
+                                    Identifikation</span>
+                            </div>
+
+                            <div class="impact-divider">
+                                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2">
+                                    <path d="M12 5v14M19 12l-7 7-7-7" />
+                                </svg>
+                            </div>
+
+                            <div class="impact-row">
+                                <span class="impact-label">Empfehlung</span>
+                                <span class="impact-value">Unternehmensweite Challenges, Department-Rankings &
+                                    Team-Belohnungen</span>
+                            </div>
+
+                            <div class="impact-divider">
+                                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2">
+                                    <path d="M12 5v14M19 12l-7 7-7-7" />
+                                </svg>
+                            </div>
+
+                            <div class="impact-row result-row">
+                                <span class="impact-label">Resultate</span>
+                                <span class="impact-value">89% Engagement-Rate, aktivere Community & bessere
+                                    Sozialkontakte</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section (Wie?) -->
+    <section class="section-padding" id="science">
+        <div class="container">
+            <div class="slider-card dark-theme">
+                <div class="slider-header">
+                    <span class="slider-title">Wie es in 4 Schritten funktioniert</span>
+                    <div class="slider-controls">
+                        <button class="nav-btn prev">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="m15 18-6-6 6-6" />
+                            </svg>
+                        </button>
+                        <div class="step-indicator">
+                            <span class="dot-nav active" data-index="0"></span>
+                            <span class="dot-nav" data-index="1"></span>
+                            <span class="dot-nav" data-index="2"></span>
+                            <span class="dot-nav" data-index="3"></span>
+                        </div>
+                        <button class="nav-btn next">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="m9 18 6-6-6-6" />
+                            </svg>
+                        </button>
+                    </div>
+                    <a href="#pricing" class="btn btn-white">Leg los.</a>
+                </div>
+
+                <div class="slider-content-wrapper">
+                    <!-- Slide 1 -->
+                    <div class="slide active" data-step="1">
+                        <div class="slide-grid">
+                            <div class="slide-text">
+                                <h2>Starte deine<br>Reise</h2>
+                                <p>Kontaktiere uns und sichere deinem Unternehmen einen Platz in unserem kostenlosen
+                                    Pilotprogramm.</p>
+                            </div>
+                            <div class="slide-visual">
+                                <!-- Signup/Pilot Visual -->
+                                <div class="dashboard-card-dark">
+                                    <div class="dash-panel">
+                                        <!-- Stylized Form/Contract -->
+                                        <div
+                                            style="width: 60px; height: 80px; border: 2px solid #444; border-radius: 6px; position: relative; background: linear-gradient(180deg, #2a2a2c 0%, #222 100%);">
+                                            <div
+                                                style="position: absolute; top: 12px; left: 10px; right: 10px; height: 2px; background: #555; border-radius: 2px;">
+                                            </div>
+                                            <div
+                                                style="position: absolute; top: 22px; left: 10px; right: 20px; height: 2px; background: #555; border-radius: 2px;">
+                                            </div>
+                                            <div
+                                                style="position: absolute; top: 32px; left: 10px; right: 15px; height: 2px; background: #555; border-radius: 2px;">
+                                            </div>
+                                            <!-- Pen Tip -->
+                                            <div
+                                                style="position: absolute; bottom: 10px; right: -10px; width: 4px; height: 25px; background: #FF2D8F; transform: rotate(-45deg); border-radius: 2px;">
+                                            </div>
+                                        </div>
+                                        <div class="dash-label">
+                                            <div class="dot-pink"></div>
+                                            <span>Registrierung</span>
+                                        </div>
+                                    </div>
+                                    <div class="dash-panel">
+                                        <!-- Success/Connect State -->
+                                        <div
+                                            style="width: 70px; height: 70px; position: relative; display: flex; align-items: center; justify-content: center;">
+                                            <!-- Pulsing Circle -->
+                                            <div
+                                                style="position: absolute; width: 100%; height: 100%; border-radius: 50%; border: 1px dashed #FF2D8F; opacity: 0.5;">
+                                            </div>
+                                            <!-- Link Icon -->
+                                            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff"
+                                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                                <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71">
+                                                </path>
+                                                <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71">
+                                                </path>
+                                            </svg>
+                                        </div>
+                                        <div class="dash-label-right" style="color: #FF2D8F;">Connected</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Slide 2 (From Image) -->
+                    <div class="slide" data-step="2">
+                        <div class="slide-grid">
+                            <div class="slide-text">
+                                <h2>App laden</h2>
+                                <p>App downloaden und durchstarten: Registriere dich ganz einfach mit deinem
+                                    persönlichen Access-Key.</p>
+                                <a href="#" class="btn btn-white"
+                                    style="margin-top:24px; display:inline-block;">Download iOS / Android</a>
+                            </div>
+                            <div class="slide-visual">
+                                <div class="dashboard-card-dark"
+                                    style="align-items:center; justify-content:center; flex-direction:column; gap:20px;">
+                                    <!-- App Icon Mockup -->
+                                    <div
+                                        style="width:80px; height:80px; background:linear-gradient(135deg, #1C1C1E 0%, #3A3A3C 100%); border-radius:18px; border:1px solid #555; display:flex; align-items:center; justify-content:center; box-shadow:0 10px 20px rgba(0,0,0,0.3);">
+                                        <!-- Download Icon -->
+                                        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#fff"
+                                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                                            <polyline points="7 10 12 15 17 10"></polyline>
+                                            <line x1="12" y1="15" x2="12" y2="3"></line>
+                                        </svg>
+                                    </div>
+                                    <!-- Download Progress -->
+                                    <div style="width:200px;">
+                                        <div style="display:flex; justify-content:space-between; margin-bottom:8px;">
+                                            <span style="font-size:12px; color:#aaa;">Laden...</span>
+                                            <span style="font-size:12px; color:#fff;">64%</span>
+                                        </div>
+                                        <div
+                                            style="width:100%; height:4px; background:#333; border-radius:2px; overflow:hidden;">
+                                            <div style="width:64%; height:100%; background:#FF2D8F; border-radius:2px;">
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Slide 3 -->
+                    <div class="slide" data-step="3">
+                        <div class="slide-grid">
+                            <div class="slide-text">
+                                <h2>Werde aktiv</h2>
+                                <p>Verbinde dein Wearable, sammle Punkte und belohne dich! Dein persönlicher Coach
+                                    motiviert dich täglich, die beste Version aus dir und deinem Unternehmen
+                                    herauszuholen.</p>
+                            </div>
+                            <div class="slide-visual">
+                                <div class="dashboard-card-dark"
+                                    style="align-items:center; justify-content:center; flex-direction:column; gap:20px;">
+                                    <!-- Health Icon Mockup -->
+                                    <div
+                                        style="width:80px; height:80px; background:linear-gradient(135deg, #1C1C1E 0%, #3A3A3C 100%); border-radius:18px; border:1px solid #555; display:flex; align-items:center; justify-content:center; box-shadow:0 10px 20px rgba(0,0,0,0.3);">
+                                        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#FF2D8F"
+                                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                            <path d="M22 12h-4l-3 9L9 3l-3 9H2"></path>
+                                        </svg>
+                                    </div>
+                                    <!-- Activity Progress -->
+                                    <div style="width:200px;">
+                                        <div style="display:flex; justify-content:space-between; margin-bottom:8px;">
+                                            <span style="font-size:12px; color:#aaa;">Tagesziel</span>
+                                            <span style="font-size:12px; color:#fff;">850 Pkt</span>
+                                        </div>
+                                        <div
+                                            style="width:100%; height:4px; background:#333; border-radius:2px; overflow:hidden;">
+                                            <div style="width:85%; height:100%; background:#FF2D8F; border-radius:2px;">
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Slide 4 -->
+                    <div class="slide" data-step="4">
+                        <div class="slide-grid">
+                            <div class="slide-text">
+                                <h2>Erfolge messen<br>& feiern</h2>
+                                <p>Verfolge täglich deinen Fortschritt und sieh zu, wie sich deine Vitalwerte
+                                    verbessern. Unternehmen erhalten datenschutzkonforme, anonymisierte Reports auf
+                                    Abteilungsebene, um den gemeinsamen Erfolg messbar zu machen.</p>
+                            </div>
+                            <div class="slide-visual">
+                                <!-- Success/Reports Visual (Style of Slide 1) -->
+                                <div class="dashboard-card-dark">
+                                    <div class="dash-panel">
+                                        <!-- Stylized Report Chart -->
+                                        <div
+                                            style="width: 60px; height: 80px; border: 2px solid #444; border-radius: 6px; position: relative; background: linear-gradient(180deg, #2a2a2c 0%, #222 100%); display:flex; flex-direction:column; justify-content:flex-end; align-items:center; padding-bottom:8px;">
+                                            <!-- Mini Grid Lines -->
+                                            <div
+                                                style="position: absolute; top: 15px; width: 100%; height: 1px; background: rgba(255,255,255,0.05);">
+                                            </div>
+                                            <div
+                                                style="position: absolute; top: 30px; width: 100%; height: 1px; background: rgba(255,255,255,0.05);">
+                                            </div>
+
+                                            <!-- Bars -->
+                                            <div style="display:flex; align-items:flex-end; gap:4px; height:50px;">
+                                                <div style="width:6px; height:40%; background:#555; border-radius:1px;">
+                                                </div>
+                                                <div style="width:6px; height:60%; background:#666; border-radius:1px;">
+                                                </div>
+                                                <div
+                                                    style="width:6px; height:85%; background:#FF2D8F; border-radius:1px; box-shadow: 0 0 10px rgba(255, 45, 143, 0.4);">
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="dash-label">
+                                            <div class="dot-pink"></div>
+                                            <span>Reporting</span>
+                                        </div>
+                                    </div>
+                                    <div class="dash-panel">
+                                        <!-- Trophy/Success State -->
+                                        <div
+                                            style="width: 70px; height: 70px; position: relative; display: flex; align-items: center; justify-content: center;">
+                                            <!-- Radial Glow -->
+                                            <div
+                                                style="position: absolute; width: 100%; height: 100%; border-radius: 50%; background: radial-gradient(closest-side, rgba(255,45,143,0.15), transparent);">
+                                            </div>
+                                            <!-- Trophy Icon -->
+                                            <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#fff"
+                                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                                <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"></path>
+                                                <path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"></path>
+                                                <path d="M4 22h16"></path>
+                                                <path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22">
+                                                </path>
+                                                <path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22">
+                                                </path>
+                                                <path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"></path>
+                                            </svg>
+                                        </div>
+                                        <div class="dash-label-right" style="color: #FF2D8F;">Erfolg</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="slider-timeline">
+                    <svg class="timeline-svg" viewBox="0 0 1000 120" preserveAspectRatio="xMidYMax meet">
+                        <defs>
+                            <radialGradient id="sphereGradient" cx="50%" cy="50%" r="50%" fx="30%" fy="30%">
+                                <stop offset="0%" style="stop-color:#ff80b5; stop-opacity:1" />
+                                <stop offset="100%" style="stop-color:#FF2D8F; stop-opacity:1" />
+                            </radialGradient>
+                        </defs>
+                        <!-- Flat Line -->
+                        <path d="M 100,80 L 900,80" fill="none" stroke="#555" stroke-width="2" stroke-linecap="round" />
+                        <!-- Progress Indicator on Flat Line (Animated) -->
+                        <circle class="timeline-indicator" r="16" fill="url(#sphereGradient)" />
+                        <text x="100" y="50" text-anchor="middle" class="timeline-text">Start</text>
+                    </svg>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Dashboard Preview Section (Untersektion nach den Slides) -->
+    <section class="section-padding dashboard-preview" id="preview" style="background:#fff;">
+        <div class="container">
+            <div class="text-center" style="max-width: 800px; margin: 0 auto 60px; text-align:center;">
+                <h2
+                    style="font-family:'Playfair Display',serif; font-size:56px; margin-bottom:24px; color:#1d1d1f; line-height:1.1;">
+                    Erfolge die sich sehen lassen</h2>
+                <p style="font-size:20px; color:#86868b; line-height:1.5;">Überwache deinen Fortschritt in echtzeit,
+                    dein Coach erkennt Trends und steht dir Rund um die Uhr zur Seite. Greife über das Vital-Dashboard
+                    direkt auf all unsere Vorteile zu</p>
+            </div>
+
+            <!-- 3 Column Grid -->
+            <div class="preview-grid">
+
+                <!-- Col 1: Rewards -->
+                <div class="preview-card-rewards-new">
+                    <div>
+                        <h3 class="preview-card-title">Deine Rewards</h3>
+                        <p class="preview-card-sub">Löse deine Health Points für exklusive Partner-Deals ein.</p>
+                    </div>
+
+                    <!-- Reward Card -->
+                    <div class="reward-card-inner">
+                        <div class="reward-bg-image">
+                            <img src="assets/images/hero-bg.jpg" alt="Experience">
+                            <div class="reward-badge-discount">20% Rabatt</div>
+
+                        </div>
+                        <div style="padding: 15px;">
+                            <div style="display: flex; gap: 10px; margin-bottom: 10px;">
+                                <div
+                                    style="width: 24px; height: 24px; background: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; border: 1px solid #eee;">
+                                    🌿</div>
+                                <div>
+                                    <h4 style="font-size: 14px; font-weight: 600; color: #222;">Grow - Body Mind Soul
+                                    </h4>
+                                    <p style="font-size: 10px; color: #666; margin-top: 2px;">Massage & ganzheitliche
+                                        Konzepte</p>
+                                </div>
+                            </div>
+                            <div
+                                style="background: #eefcf3; border: 1px dashed #86efac; border-radius: 8px; padding: 10px;">
+                                <div style="font-size: 9px; color: #555;">Dein Gutscheincode</div>
+                                <div
+                                    style="display: flex; justify-content: space-between; align-items: center; margin-top: 2px;">
+                                    <code
+                                        style="font-size: 11px; font-weight: 700; color: #166534;">GROW-TEST-002</code>
+                                    <span style="font-size: 10px; color: #166534; cursor: pointer;">📋 Kopieren</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- List Item -->
+                    <div
+                        style="background: white; border-radius: 12px; padding: 12px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 4px 15px rgba(0,0,0,0.03);">
+                        <div>
+                            <h5 style="font-size: 13px; font-weight: 600;">HappyFit Gym</h5>
+                            <div style="font-size: 10px; color: #666;">21.1.2026 • Code</div>
+                        </div>
+                        <button
+                            style="background: #f97316; color: white; border: none; padding: 6px 12px; border-radius: 6px; font-size: 11px; font-weight: 600;">Zum
+                            Shop</button>
+                    </div>
+                </div>
+
+                <!-- Col 2: Trends -->
+                <div class="preview-card-trends-new">
+                    <div class="trend-header-row">
+                        <h3 class="trend-title">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#22c55e"
+                                stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                <polyline points="23 6 13.5 15.5 8.5 10.5 1 18"></polyline>
+                                <polyline points="17 6 23 6 23 12"></polyline>
+                            </svg>
+                            Dein Fitness-Trend
+                        </h3>
+                        <span class="trend-period-badge">7 Tage ▾</span>
+                    </div>
+
+                    <div class="trend-grid-inner">
+                        <!-- Card 1: Schritte -->
+                        <div class="trend-box">
+                            <div class="trend-box-header">
+                                <div>
+                                    <div style="font-size: 13px; font-weight: 600; color: #333;">Schritte</div>
+                                    <div
+                                        style="font-size: 10px; color: #f59e0b; display:flex; align-items:center; gap:4px; margin-top:4px;">
+                                        ✨ 14% zurück</div>
+                                </div>
+                                <div style="text-align: right;">
+                                    <div class="trend-val-large">2'687</div>
+                                    <div style="font-size: 10px; color: #f59e0b; font-weight:600;">↘ 14%</div>
+                                </div>
+                            </div>
+                            <svg viewBox="0 0 150 40" style="width:100%; height:40px; overflow:visible;">
+                                <defs>
+                                    <linearGradient id="orangeGrad" x1="0" y1="0" x2="0" y2="1">
+                                        <stop offset="0%" stop-color="#f59e0b" stop-opacity="0.2" />
+                                        <stop offset="100%" stop-color="#fff" stop-opacity="0" />
+                                    </linearGradient>
+                                </defs>
+                                <path d="M0,35 C30,20 60,10 90,15 C120,20 130,40 150,45" fill="none" stroke="#f59e0b"
+                                    stroke-width="2" />
+                                <path d="M0,45 L0,35 C30,20 60,10 90,15 C120,20 130,40 150,45 L150,45 Z"
+                                    fill="url(#orangeGrad)" />
+                            </svg>
+                        </div>
+
+                        <!-- Card 2: Schlaf -->
+                        <div class="trend-box">
+                            <div class="trend-box-header">
+                                <div>
+                                    <div style="font-size: 13px; font-weight: 600; color: #333;">Schlaf</div>
+                                    <div
+                                        style="font-size: 10px; color: #22c55e; display:flex; align-items:center; gap:4px; margin-top:4px;">
+                                        ✨ Stabil</div>
+                                </div>
+                                <div style="text-align: right;">
+                                    <div class="trend-val-large">7.2 <span style="font-size:12px; color:#888;">h</span>
+                                    </div>
+                                    <div style="font-size: 10px; color: #22c55e; font-weight:600;">- 2%</div>
+                                </div>
+                            </div>
+                            <svg viewBox="0 0 150 40" style="width:100%; height:40px; overflow:visible;">
+                                <defs>
+                                    <linearGradient id="greenGrad" x1="0" y1="0" x2="0" y2="1">
+                                        <stop offset="0%" stop-color="#22c55e" stop-opacity="0.2" />
+                                        <stop offset="100%" stop-color="#fff" stop-opacity="0" />
+                                    </linearGradient>
+                                </defs>
+                                <path d="M0,20 C40,25 80,18 150,22" fill="none" stroke="#22c55e" stroke-width="2" />
+                                <path d="M0,45 L0,20 C40,25 80,18 150,22 L150,45 Z" fill="url(#greenGrad)" />
+                            </svg>
+                        </div>
+
+                        <!-- Card 3: Aktiv -->
+                        <div class="trend-box">
+                            <div class="trend-box-header">
+                                <div>
+                                    <div style="font-size: 13px; font-weight: 600; color: #333;">Aktiv</div>
+                                    <div
+                                        style="font-size: 10px; color: #22c55e; display:flex; align-items:center; gap:4px; margin-top:4px;">
+                                        ✨ Gesunken</div>
+                                </div>
+                                <div style="text-align: right;">
+                                    <div class="trend-val-large">84 <span style="font-size:12px; color:#888;">min</span>
+                                    </div>
+                                    <div style="font-size: 10px; color: #22c55e; font-weight:600;">↘ 14%</div>
+                                </div>
+                            </div>
+                            <svg viewBox="0 0 150 40" style="width:100%; height:40px; overflow:visible;">
+                                <path d="M0,40 C30,30 60,20 90,30 Q120,40 150,60" fill="none" stroke="#22c55e"
+                                    stroke-width="2" />
+                                <path d="M0,60 L0,40 C30,30 60,20 90,30 Q120,40 150,60 L150,60 Z"
+                                    fill="url(#greenGrad)" />
+                            </svg>
+                        </div>
+
+                        <!-- Card 4: HRV -->
+                        <div class="trend-box">
+                            <div class="trend-box-header">
+                                <div>
+                                    <div style="font-size: 13px; font-weight: 600; color: #333;">HRV</div>
+                                    <div
+                                        style="font-size: 10px; color: #22c55e; display:flex; align-items:center; gap:4px; margin-top:4px;">
+                                        ✨ Gestiegen</div>
+                                </div>
+                                <div style="text-align: right;">
+                                    <div class="trend-val-large">45 <span style="font-size:12px; color:#888;">ms</span>
+                                    </div>
+                                    <div style="font-size: 10px; color: #22c55e; font-weight:600;">↗ 126%</div>
+                                </div>
+                            </div>
+                            <svg viewBox="0 0 150 40" style="width:100%; height:40px; overflow:visible;">
+                                <path d="M0,45 C20,30 40,15 60,25 C80,45 100,20 120,22 C140,23 150,22" fill="none"
+                                    stroke="#10b981" stroke-width="2" />
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Col 3: Coach -->
+                <div class="preview-card-coach">
+                    <!-- Header -->
+                    <div class="coach-header">
+                        <div class="coach-avatar-wrapper">
+                            <div class="coach-avatar-bg">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2">
+                                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+                                    <circle cx="12" cy="7" r="4" />
+                                </svg>
+                            </div>
+                            <div class="coach-status-indicator">
+                                <span style="color: white; font-size: 14px;">✨</span>
+                            </div>
+                        </div>
+
+                        <div>
+                            <div style="font-size: 14px; font-weight: 600; color: #111;">Klara</div>
+                            <div style="font-size: 11px; color: #666;">AI Health Coach • Online</div>
+                        </div>
+                    </div>
+
+                    <!-- Chat Area -->
+                    <div class="coach-content">
+                        <!-- Message Bubble -->
+                        <div
+                            style="display: flex; gap: 12px; margin-bottom: 20px; align-items: flex-start; max-width: 90%;">
+                            <div
+                                style="width: 32px; height: 32px; background: #eef2ff; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#4f46e5"
+                                    stroke-width="2">
+                                    <rect x="3" y="11" width="18" height="10" rx="2" />
+                                    <circle cx="12" cy="5" r="2" />
+                                    <path d="M12 7v4" />
+                                    <line x1="8" y1="16" x2="8" y2="16" />
+                                    <line x1="16" y1="16" x2="16" y2="16" />
+                                </svg>
+                            </div>
+                            <div>
+                                <h2 class="coach-greeting">Hey Sabine!</h2>
+                                <p class="coach-intro-text">Ich bin dein persönlicher Gesundheitscoach. Wie kann ich
+                                    helfen?</p>
+                            </div>
+                        </div>
+
+                        <!-- Quick Actions -->
+                        <div class="coach-quick-actions">
+                            <button class="coach-action-btn">
+                                <span>🌙</span> Analyze my sleep
+                            </button>
+                            <button class="coach-action-btn">
+                                <span>⚡</span> Review activity
+                            </button>
+                            <button class="coach-action-btn">
+                                <span>✨</span> Weekly summary
+                            </button>
+                            <button class="coach-action-btn">
+                                <span>👣</span> Health tips
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Input Area -->
+                    <div class="coach-input-area">
+                        <div class="coach-input-box">
+                            <span style="font-size: 12px; color: #9ca3af;">Frage nach Training, Schlaf...</span>
+                            <div
+                                style="width: 24px; height: 24px; background: #f3f4f6; border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+                                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#9ca3af"
+                                    stroke-width="2">
+                                    <line x1="22" y1="2" x2="11" y2="13" />
+                                    <polygon points="22 2 15 22 11 13 2 9 22 2" />
+                                </svg>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+    </section>
+
+    <!-- DATA SAFE SECTION (B2B ENTERPRISE) -->
+    <section id="data-safe" class="data-safe-section">
+        <!-- Grid Background (Spotlight Effect) -->
+        <div class="data-safe-bg"></div>
+
+        <div class="container data-safe-container">
+            <div class="data-safe-header">
+                <span class="tee-badge">TRUSTED EXECUTION ENVIRONMENT (TEE)</span>
+                <h2 class="data-safe-title">
+                    ENTERPRISE<br><span>DATEN-TRESOR</span>
+                </h2>
+                <p class="data-safe-desc">
+                    Höchste Sicherheit. ISO 27001 Zertifizierung. Auditierbare KI.
+                </p>
+            </div>
+
+            <!-- Visual UI Grid (Split Layout) -->
+            <div class="data-safe-visuals">
+
+                <!-- Left Column: The Vault Visualization -->
+                <div class="vault-ui-container">
+                    <!-- Header -->
+                    <div class="vault-header">
+                        <div class="vault-title-group">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#22c55e"
+                                stroke-width="2">
+                                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                            </svg>
+                            <span class="vault-label">DATEN-TRESOR</span>
+                        </div>
+                        <div class="vault-dots">
+                            <span class="vault-dot" style="background:#ef4444;"></span>
+                            <span class="vault-dot" style="background:#f59e0b;"></span>
+                            <span class="vault-dot" style="background:#22c55e;"></span>
+                        </div>
+                    </div>
+
+                    <!-- Dropzone Placeholder -->
+                    <div class="vault-dropzone">
+                        <div class="vault-icon-box">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#666" stroke-width="2">
+                                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                                <polyline points="14 2 14 8 20 8"></polyline>
+                                <line x1="12" y1="18" x2="12" y2="12"></line>
+                                <line x1="9" y1="15" x2="15" y2="15"></line>
+                            </svg>
+                        </div>
+                        <h4 style="color:white; margin:0 0 5px 0; font-weight:500;">Dokumente hier ablegen</h4>
+                        <p style="color:#666; font-size:12px; margin:0;">PDF, TXT, MD • AES-256 ECHTZEIT-VERSCHLÜSSELUNG
+                        </p>
+                    </div>
+
+                    <!-- File List (Simulated) -->
+                    <div class="vault-file-list">
+
+                        <!-- File 1 -->
+                        <div class="vault-file-item">
+                            <div class="vault-file-info">
+                                <div class="file-icon-box">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#888"
+                                        stroke-width="2">
+                                        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                                        <polyline points="14 2 14 8 20 8"></polyline>
+                                    </svg>
+                                </div>
+                                <span class="file-name">Blood_Report_2025.pdf</span>
+                            </div>
+                            <div class="file-badge-locked">
+                                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#22c55e"
+                                    stroke-width="2">
+                                    <rect x="3" y="11" width="18" height="10" rx="2" ry="2"></rect>
+                                    <circle cx="12" cy="5" r="3"></circle>
+                                    <path d="M12 8v3"></path>
+                                </svg>
+                                <span class="badge-text-locked">LOCKED</span>
+                            </div>
+                        </div>
+
+                        <!-- File 2 -->
+                        <div class="vault-file-item">
+                            <div class="vault-file-info">
+                                <div class="file-icon-box">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#888"
+                                        stroke-width="2">
+                                        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                                        <polyline points="14 2 14 8 20 8"></polyline>
+                                    </svg>
+                                </div>
+                                <span class="file-name">DNA_Analysis_v2.json</span>
+                            </div>
+                            <div class="file-badge-locked">
+                                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#22c55e"
+                                    stroke-width="2">
+                                    <rect x="3" y="11" width="18" height="10" rx="2" ry="2"></rect>
+                                    <circle cx="12" cy="5" r="3"></circle>
+                                    <path d="M12 8v3"></path>
+                                </svg>
+                                <span class="badge-text-locked">ENCRYPTED</span>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <!-- Footer Badge -->
+                    <div class="vault-footer">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#666" stroke-width="2">
+                            <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+                            <polyline points="2 17 12 22 22 17"></polyline>
+                            <polyline points="2 12 12 17 22 12"></polyline>
+                        </svg>
+                        <span class="vault-footer-text">AES-256 ZERO KNOWLEDGE PROTOCOL</span>
+                    </div>
+
+                </div>
+
+                <!-- Right Column: AI Terminals -->
+                <div class="ai-terminals-container">
+
+                    <!-- Card 1: Schnelle KI -->
+                    <div class="terminal-card">
+                        <div class="terminal-card-header">
+                            <div class="terminal-icon-wrapper" style="background:rgba(34, 197, 94, 0.1);">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#22c55e"
+                                    stroke-width="2">
+                                    <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+                                </svg>
+                            </div>
+                            <div class="terminal-title">
+                                <h3>Schnelle KI</h3>
+                                <p>Schnelle Tipps im Alltag.</p>
+                            </div>
+                        </div>
+                        <!-- Code Block -->
+                        <div class="code-block">
+                            <div style="color:#f59e0b; margin-bottom:4px;">&gt; latency: 12ms</div>
+                            <div style="color:#f59e0b; margin-bottom:4px;">&gt; analyzing_realtime_rhythm...</div>
+                            <div style="color:#666;">&gt; context: energy spike detected</div>
+                        </div>
+                    </div>
+
+                    <!-- Card 2: Denkende KI -->
+                    <div class="terminal-card">
+                        <div class="terminal-card-header">
+                            <div class="terminal-icon-wrapper" style="background:rgba(59, 130, 246, 0.1);">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#3b82f6"
+                                    stroke-width="2">
+                                    <path
+                                        d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z">
+                                    </path>
+                                    <polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline>
+                                    <line x1="12" y1="22.08" x2="12" y2="12"></line>
+                                </svg>
+                            </div>
+                            <div class="terminal-title">
+                                <h3>Denkende KI</h3>
+                                <p>Tiefe klinische Analyse.</p>
+                            </div>
+                        </div>
+                        <!-- Code Block -->
+                        <div class="code-block">
+                            <div style="color:#3b82f6; margin-bottom:4px;">&gt; processing_blood_report.pdf</div>
+                            <div style="color:#3b82f6; margin-bottom:4px;">&gt; correlating_metabolic_markers...</div>
+                            <div style="color:#666;">&gt; logic: anomaly detected in ferrous levels</div>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- Hard Facts Grid (Restored) -->
+            <div class="data-safe-grid">
+
+                <!-- Card 1: TEE (Re-emphasized) -->
+                <div class="safe-card">
+                    <div class="safe-icon-box" style="border-color: #22c55e;">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#22c55e" stroke-width="2">
+                            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                            <path d="M12 8v4"></path>
+                            <circle cx="12" cy="15" r="1"></circle>
+                        </svg>
+                    </div>
+                    <h3>TEE GESCHÜTZT (KI)</h3>
+                    <p
+                        style="font-size: 11px; text-transform: uppercase; letter-spacing: 0.5px; opacity: 0.7; margin-bottom: 8px;">
+                        Trusted Execution Environment (Vertrauenswürdige Ausführungsumgebung)</p>
+                    <p>Wie ein digitaler Tresor: Deine Daten werden in einem isolierten Hardware-Bereich verarbeitet,
+                        auf den niemand Zugriff hat – nicht einmal wir.</p>
+                </div>
+
+                <!-- Card 2: Open Source -->
+                <div class="safe-card">
+                    <div class="safe-icon-box" style="border-color: #3b82f6;">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#3b82f6" stroke-width="2">
+                            <polyline points="16 18 22 12 16 6"></polyline>
+                            <polyline points="8 6 2 12 8 18"></polyline>
+                        </svg>
+                    </div>
+                    <h3>OPEN SOURCE KI & UNABHÄNGIGKEIT</h3>
+                    <p>Transparente KI: Wir nutzen Open-Source-Modelle, deren Code öffentlich prüfbar ist. Unabhängig:
+                        Die KI läuft dezentral, nicht bei Big-Tech-Firmen. Ihre Daten gehören nur Ihnen.</p>
+                </div>
+
+                <!-- Card 3: Servers -->
+                <div class="safe-card">
+                    <div class="safe-icon-box" style="border-color: #a855f7;">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#a855f7" stroke-width="2">
+                            <rect x="2" y="2" width="20" height="8" rx="2" ry="2"></rect>
+                            <rect x="2" y="14" width="20" height="8" rx="2" ry="2"></rect>
+                            <line x1="6" y1="6" x2="6.01" y2="6"></line>
+                            <line x1="6" y1="18" x2="6.01" y2="18"></line>
+                        </svg>
+                    </div>
+                    <h3>HOSTING AUF AWS & HETZNER (EU)</h3>
+                    <p
+                        style="font-size: 11px; text-transform: uppercase; letter-spacing: 0.5px; opacity: 0.7; margin-bottom: 8px;">
+                        Globale App-Infrastruktur</p>
+                    <p>AWS (EU) • HETZNER</p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Tech & Engagement Supplement -->
+    <section id="tech-engagement" class="section-padding">
+        <div class="container">
+            <div class="section-header fade-in-up">
+                <h2>Die Basis für deinen Erfolg</h2>
+                <p>Maximale Akzeptanz bei minimalem Aufwand.</p>
+            </div>
+
+            <div class="visual-ui-grid">
+                <!-- BYOD Card -->
+                <div class="safe-card terminal-card fade-in-up">
+                    <div class="terminal-header">
+                        <span class="terminal-dot red"></span>
+                        <span class="terminal-dot yellow"></span>
+                        <span class="terminal-dot green"></span>
+                        <span class="terminal-title">Universal_Adapter.exe</span>
+                    </div>
+                    <div class="terminal-body">
+                        <h3>Bring Your Own Device</h3>
+                        <p class="mb-4" style="color: #9ca3af;">Kompatibel mit dem, was deine Mitarbeiter bereits
+                            tragen.
+                            100% Hardware-Agnostisch.</p>
+
+                        <!-- Logo/Text Cloud -->
+                        <div class="tech-stack-row">
+                            <span class="tech-badge">Apple Health</span>
+                            <span class="tech-badge">Google Fit</span>
+                            <span class="tech-badge">Garmin</span>
+                            <span class="tech-badge">Oura</span>
+                            <span class="tech-badge">Whoop</span>
+                            <span class="tech-badge">Fitbit</span>
+                        </div>
+
+                        <div class="mt-4 p-3"
+                            style="background: rgba(34, 197, 94, 0.1); border: 1px solid #22c55e; border-radius: 8px;">
+                            <strong style="color: #22c55e;">Hardware-Kosten: 0,00 €</strong>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Engagement Card -->
+                <div class="safe-card terminal-card fade-in-up" style="animation-delay: 0.2s;">
+                    <div class="terminal-header">
+                        <span class="terminal-dot red"></span>
+                        <span class="terminal-dot yellow"></span>
+                        <span class="terminal-dot green"></span>
+                        <span class="terminal-title">Engagement_Engine.dll</span>
+                    </div>
+                    <div class="terminal-body">
+                        <h3>Die Engagement-Garantie</h3>
+                        <p class="mb-4 pricing-desc">Medizinische Validität trifft auf spielerische
+                            Motivation.</p>
+
+                        <ul class="terminal-list">
+                            <li>
+                                <span class="status-indicator status-green"></span>
+                                <div>
+                                    <strong>Klinische Vernunft</strong>
+                                    <span class="pricing-sub-text">Validiert durch
+                                        Ärzte & Studien</span>
+                                </div>
+                            </li>
+                            <li>
+                                <span class="status-indicator status-blue"></span>
+                                <div>
+                                    <strong>Health Points System</strong>
+                                    <span class="pricing-sub-text">Mitarbeiter tauschen
+                                        Disziplin in Gutscheine</span>
+                                </div>
+                            </li>
+                        </ul>
+
+                        <div class="pricing-highlight-box">
+                            <strong class="text-blue">Hohe Nutzungsrate garantiert</strong>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ROI Calculator Section -->
+    <section id="roi-calculator" class="roi-section">
+        <div class="container roi-header-container">
+            <h2 class="roi-title">
+                Was kostet dich der Status Quo?</h2>
+            <p class="roi-description">
+                Berechne das versteckte Potenzial deiner Belegschaft. Wir analysieren nicht nur
+                Krankheitskosten, sondern auch Produktivitätsverluste und Fluktuation.
+            </p>
+        </div>
+
+        <div class="roi-grid">
+            <!-- Left: Inputs (Control Panel) -->
+            <div class="roi-controls glass-panel-light">
+                <h3 class="roi-panel-title">
+                    <span class="roi-step-number">1</span>
+                    Ihre Unternehmensdaten
+                </h3>
+
+                <!-- Input Group: Employees -->
+                <div class="roi-input-wrapper">
+                    <label class="roi-label">Anzahl Mitarbeiter (FTE)</label>
+                    <div class="roi-input-group-row">
+                        <input type="range" id="roi-employees-slider" min="5" max="500" value="50" step="5"
+                            class="roi-range-input">
+                        <input type="number" id="roi-employees" value="50" class="roi-number-input">
+                    </div>
+                </div>
+
+                <!-- Input Group: Salary -->
+                <div class="roi-input-wrapper">
+                    <label class="roi-label">Ø Brutto-Jahresgehalt (€)</label>
+                    <div class="roi-input-icon-wrapper">
+                        <span class="roi-currency-symbol">€</span>
+                        <input type="number" id="roi-salary" value="50000" step="1000" class="roi-currency-input">
+                    </div>
+                </div>
+
+                <!-- Advanced Toggle (Checkbox Switch) -->
+                <div class="roi-advanced-toggle">
+                    <span class="roi-advanced-label">Erweiterte Business-Metriken</span>
+                    <label class="switch">
+                        <input type="checkbox" id="roi-advanced-toggle">
+                        <span class="slider round"></span>
+                    </label>
+                </div>
+
+                <!-- Advanced Inputs (Hidden by default) -->
+                <div id="roi-advanced-inputs" class="roi-advanced-inputs">
+                    <div class="roi-input-wrapper">
+                        <label class="roi-label-flex">
+                            <span>Lohnnebenkosten-Faktor</span>
+                            <span class="tooltip-icon"
+                                data-title="Arbeitgeberanteile zur Sozialversicherung (ca. 21%) plus Gemeinkosten.">ⓘ</span>
+                        </label>
+                        <input type="number" id="roi-factor" value="1.25" step="0.05" class="roi-full-width-input">
+                    </div>
+                    <div class="roi-input-wrapper">
+                        <label class="roi-label-flex">
+                            <span>Umsatz pro Mitarbeiter (€)</span>
+                            <span class="tooltip-icon"
+                                data-title="Jährlicher Umsatz geteilt durch Anzahl FTE. Basis für Opportunitätskosten.">ⓘ</span>
+                        </label>
+                        <input type="number" id="roi-revenue" value="150000" step="5000" class="roi-full-width-input">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right: Results (The Dashboard) -->
+            <div class="roi-results glass-panel-dark">
+                <!-- Background Glow -->
+                <div class="roi-bg-glow"></div>
+
+                <h3 class="roi-subtitle">Ihr Einsparpotenzial pro Jahr</h3>
+
+                <!-- Big Total Number -->
+                <div class="result-box">
+                    <div id="roi-total-savings">€ 0</div>
+                    <p class="roi-savings-text">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2.5">
+                            <polyline points="23 6 13.5 15.5 8.5 10.5 1 18"></polyline>
+                            <polyline points="17 6 23 6 23 12"></polyline>
+                        </svg>
+                        projizierte Gesamtersparnis
+                    </p>
+                </div>
+
+                <!-- Breakdown Bars -->
+                <div class="roi-breakdown">
+
+                    <!-- Direct Costs -->
+                    <div class="bar-group">
+                        <div class="bar-group-header">
+                            <span>Lohnfortzahlung (Direkt)</span>
+                            <span id="roi-direct-val">€ 0</span>
+                        </div>
+                        <div class="bar-bg">
+                            <div id="roi-direct-bar" class="bar-fill bar-fill-blue"></div>
+                        </div>
+                    </div>
+
+                    <!-- Indirect Costs -->
+                    <div class="bar-group">
+                        <div class="bar-group-header">
+                            <span>Produktivitätsgewinn (Indirekt)</span>
+                            <span id="roi-indirect-val">€ 0</span>
+                        </div>
+                        <div class="bar-bg">
+                            <div id="roi-indirect-bar" class="bar-fill bar-fill-yellow"></div>
+                        </div>
+                    </div>
+
+                    <!-- Turnover Costs -->
+                    <div class="bar-group">
+                        <div class="bar-group-header">
+                            <span>Mitarbeiterbindung</span>
+                            <span id="roi-turnover-val">€ 0</span>
+                        </div>
+                        <div class="bar-bg">
+                            <div id="roi-turnover-bar" class="bar-fill bar-fill-pink"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ROI Indicators Footer -->
+                <div class="roi-footer">
+                    <div>
+                        <div class="roi-footer-label">ROI Faktor</div>
+                        <div id="roi-ratio" class="roi-footer-val">1 : 4.5</div>
+                    </div>
+                    <div>
+                        <div class="roi-footer-label">Break-Even</div>
+                        <div id="roi-breakeven" class="roi-footer-val">3.2 Monate
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <p
+            style="text-align:center; margin-top:40px; font-size:12px; color:#999; max-width:600px; margin-left:auto; margin-right:auto;">
+            * Die Berechnung basiert auf Durchschnittswerten und konservativen Schätzungen (25% Reduktion der
+            Fehltage). Lohnnebenkosten und Opportunitätskosten sind Schätzwerte.
+        </p>
+        </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section id="pricing" class="pricing-section">
+        <div class="container container--pricing">
+            <h2 class="section-title section-title--centered"
+                style="color: #EAEAEA; margin-bottom: 80px; text-align: center; font-family:'Playfair Display', serif; font-size: clamp(32px, 5vw, 48px); font-weight: 400; line-height: 1.2;">
+                Erhalte Zugang zur international<br>revolutionärsten Gesundheitsplatform</h2>
+
+            <div class="pricing-grid-v2">
+                <!-- Card 1: Discovery -->
+                <div class="pricing-col">
+                    <!-- The 3D Chip Card Object -->
+                    <div class="credit-card-container">
+                        <div class="credit-card-3d credit-card-3d--dark">
+                            <div class="card-pattern"></div>
+                            <div class="card-content-layer">
+                                <h3 class="card-title">Vital Pilot</h3>
+                                <div class="card-price">
+                                    <span class="val">Free</span>
+                                </div>
+                            </div>
+                            <div class="card-shine"></div>
+                            <!-- Logo / Brand element at bottom right -->
+                            <div class="card-brand">VITAL</div>
+                        </div>
+                    </div>
+
+                    <!-- Actions Below -->
+                    <div class="pricing-actions">
+                        <a href="#" class="btn-v2 btn-v2--white btn-stretch open-contact-modal"
+                            data-subject="Ich interessiere mich für das Vital Pilot Paket.">Starte mit Pilot</a>
+                        <ul class="pricing-features-v2">
+                            <li class="feature-item-row">
+                                <span class="check-icon">✓</span>
+                                <span>3 Monatiger kostenloser Testzeitraum</span>
+                            </li>
+                            <li class="feature-item-row">
+                                <span class="check-icon">✓</span>
+                                <span>Zugriff auf alle Features</span>
+                            </li>
+                            <li class="feature-item-row">
+                                <span class="check-icon">✓</span>
+                                <span>Einmalige Standortanalyse</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Card 2: Care -->
+                <div class="pricing-col">
+                    <!-- The 3D Chip Card Object -->
+                    <div class="credit-card-container">
+                        <div class="credit-card-3d credit-card-3d--light">
+                            <div class="card-pattern"></div>
+                            <div class="card-content-layer">
+                                <h3 class="card-title">Vital Pionier</h3>
+                                <div class="card-price">
+                                    <span class="val">25€</span><span class="period">/Monat</span>
+                                </div>
+                                <p class="card-note">Bei jährlicher Zahlung 20€/Monat<br>20% Ersparnis</p>
+                            </div>
+                            <div class="card-shine"></div>
+                            <div class="card-brand" style="color:#111; opacity:0.8;">VITAL</div>
+                        </div>
+                    </div>
+
+                    <!-- Actions Below -->
+                    <div class="pricing-actions">
+                        <a href="#" class="btn-v2 btn-v2--outline btn-stretch open-contact-modal"
+                            data-subject="Ich interessiere mich für das Vital Pionier Paket.">Starte mit Pionier</a>
+                        <ul class="pricing-features-v2">
+                            <li class="feature-item-row">
+                                <span class="check-icon">✓</span>
+                                <span>Hyperindividuelles KI-Coaching</span>
+                            </li>
+                            <li class="feature-item-row">
+                                <span class="check-icon">✓</span>
+                                <span>Wearable Anbindung</span>
+                            </li>
+                            <li class="feature-item-row">
+                                <span class="check-icon">✓</span>
+                                <span>Department/Corporate-Ranking</span>
+                            </li>
+                            <li class="feature-item-row">
+                                <span class="check-icon">✓</span>
+                                <span>Trainings/Lifestyle Planung</span>
+                            </li>
+                            <li class="feature-item-row">
+                                <span class="check-icon">✓</span>
+                                <span>Vielfältige Boni</span>
+                            </li>
+                            <li class="feature-item-row">
+                                <span class="check-icon">✓</span>
+                                <span>Regelmässige Abteilungsanalysen</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section id="faq" class="faq-section">
+        <div class="container faq-container">
+            <!-- Left: Noch Fragen Box -->
+            <div class="faq-left-box">
+                <h2 class="faq-title">Noch Fragen?</h2>
+                <p class="faq-desc">Noch Fragen? Trete noch heute mit uns in Kontakt!</p>
+                <a href="#" class="faq-contact-btn open-contact-modal">Stelle eine Frage</a>
+            </div>
+            <!-- Right: FAQ Akkordeon -->
+            <div class="faq-right-box">
+                <div class="faq-switch-container">
+                    <div class="faq-switch-bg"></div> <!-- The sliding pill -->
+                    <button class="faq-switch-btn active" data-faq="decision">Entscheider</button>
+                    <button class="faq-switch-btn" data-faq="tech">IT & HR</button>
+                    <button class="faq-switch-btn" data-faq="employee">Mitarbeiter</button>
+                </div>
+                <div id="faq-content"></div>
+            </div>
+        </div>
+    </section>
+    <!-- Footer -->
+    <!-- Footer -->
+    <footer class="footer-glass">
+        <!-- Background Glows -->
+        <div class="footer-glow-1"></div>
+        <div class="footer-glow-2"></div>
+
+        <div class="container">
+            <div class="footer-top">
+                <!-- Brand / Newsletter Column -->
+                <div class="footer-brand-col">
+                    <a href="index.html#hero" class="logo footer-logo">
+                        <img src="assets/images/vital-logo-new.png" alt="VitalWorkflow Logo">
+                    </a>
+                    <p class="footer-desc">Wir gestalten Bewusstsein spielerisch, um dein Unternehmen auf die nächste
+                        Stufe zu bringen. Das Beste ist: Du machst nur einen Schritt – wir liefern die nächsten.</p>
+
+                    <div class="footer-newsletter">
+                        <span class="newsletter-label">Bleib informiert</span>
+                        <form class="newsletter-form" onsubmit="event.preventDefault();">
+                            <input type="email" placeholder="E-Mail Adresse" required>
+                            <button type="submit" aria-label="Subscribe">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <line x1="22" y1="2" x2="11" y2="13"></line>
+                                    <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                                </svg>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Links Grid -->
+                <div class="footer-links-grid">
+                    <div class="footer-col">
+                        <h4>Produkt</h4>
+                        <ul>
+                            <li><a href="#faq">FAQ</a></li>
+                            <li>
+                                <a href="assets/documents/Vital_Workflow_Whitepaper_.pdf" download>Whitepaper <svg
+                                        width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                                        style="margin-left:4px; vertical-align:middle; opacity:0.7;">
+                                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                                        <polyline points="7 10 12 15 17 10"></polyline>
+                                        <line x1="12" y1="15" x2="12" y2="3"></line>
+                                    </svg></a>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="footer-col">
+                        <h4>Company</h4>
+                        <ul>
+                            <li><a href="#">Über uns</a></li>
+                            <li><a href="mailto:info@vitalworkflow.com">Kontakt</a></li>
+                        </ul>
+                    </div>
+
+                    <div class="footer-col">
+                        <h4>Rechtliches</h4>
+                        <ul>
+                            <li><a href="datenschutz.html">Datenschutz</a></li>
+                            <li><a href="agb.html">AGB</a></li>
+                            <li><a href="#">Cookie-Einstellungen</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <span class="copyright">&copy; 2026 Vital Workflow, Inh. M. Bacon. All rights reserved.</span>
+                <div class="social-links">
+                    <a href="#" aria-label="X">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"
+                            xmlns="http://www.w3.org/2000/svg">
+                            <path
+                                d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z" />
+                        </svg>
+                    </a>
+                    <a href="#" aria-label="LinkedIn">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z">
+                            </path>
+                            <rect x="2" y="9" width="4" height="12"></rect>
+                            <circle cx="4" cy="4" r="2"></circle>
+                        </svg>
+                    </a>
+                    <a href="#" aria-label="Instagram">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                            <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                        </svg>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- External Scripts (Lenis & GSAP) -->
+    <script src="https://cdn.jsdelivr.net/npm/@studio-freight/lenis@1.0.29/dist/lenis.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollToPlugin.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/MotionPathPlugin.min.js"></script>
+    <script src="assets/js/main.js?v=8"></script>
+    <!-- Contact Modal -->
+    <div id="contact-modal" class="modal-overlay">
+        <div class="modal-glass">
+            <button class="modal-close-btn">&times;</button>
+            <div class="modal-content">
+                <h3>Stelle deine Frage</h3>
+                <p>Unser Team antwortet dir innerhalb von 24 Stunden.</p>
+
+                <form class="contact-form" onsubmit="event.preventDefault(); handleContactSubmit();">
+                    <div class="form-row" style="display:flex; gap:16px;">
+                        <div class="form-group" style="flex:1;">
+                            <input type="text" id="contact-name" placeholder="Dein Name" required>
+                        </div>
+                        <div class="form-group" style="flex:1;">
+                            <input type="text" id="contact-company" placeholder="Firma (Optional)">
+                        </div>
+                    </div>
+
+                    <div class="form-row" style="display:flex; gap:16px;">
+                        <div class="form-group" style="flex:1;">
+                            <input type="email" id="contact-email" placeholder="E-Mail Adresse" required>
+                        </div>
+                        <div class="form-group" style="flex:1;">
+                            <input type="tel" id="contact-phone" placeholder="Telefon (Optional)">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <div class="select-wrapper" style="position:relative;">
+                            <select id="contact-topic" required style="width:100%; appearance:none; cursor:pointer;">
+                                <option value="" disabled selected>Worum geht es?</option>
+                                <option value="demo">Demo anfragen</option>
+                                <option value="support">Support</option>
+                                <option value="partnerschaft">Partnerschaft</option>
+                                <option value="sonstiges">Sonstiges</option>
+                            </select>
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                                style="position:absolute; right:14px; top:50%; transform:translateY(-50%); pointer-events:none; opacity:0.5;">
+                                <polyline points="6 9 12 15 18 9"></polyline>
+                            </svg>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <textarea id="contact-message" rows="4" placeholder="Deine Nachricht an uns..."
+                            required></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-stretch">
+                        <span>Senden</span>
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-left:8px;">
+                            <line x1="22" y1="2" x2="11" y2="13"></line>
+                            <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                        </svg>
+                    </button>
+                </form>
+
+                <div class="success-message" style="display:none; text-align:center; padding:20px;">
+                    <div
+                        style="width:50px; height:50px; background:#22c55e; color:white; border-radius:50%; display:flex; align-items:center; justify-content:center; margin:0 auto 16px;">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="20 6 9 17 4 12"></polyline>
+                        </svg>
+                    </div>
+                    <h4 style="margin-bottom:8px;">Nachricht gesendet!</h4>
+                    <p style="font-size:14px; color:#666;">Wir melden uns in Kürze bei dir.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Cookie Banner (DISABLED)
+    <div id="cookie-banner" class="cookie-banner">
+        <div class="cookie-content">
+            <h3>Wir nutzen Cookies 🍪</h3>
+            <p>Wir verwenden Cookies, um dein Erlebnis zu verbessern und anonyme Nutzungsstatistiken zu erstellen. Du
+                kannst selbst entscheiden, welche Cookies du zulassen möchtest.</p>
+            <div class="cookie-actions">
+                <button id="accept-all-cookies" class="btn btn-primary" style="flex:1; justify-content:center;">Alle
+                    akzeptieren</button>
+                <button id="reject-cookies" class="btn btn-white" style="flex:1; justify-content:center;">Nur
+                    essenzielle</button>
+                <button id="open-cookie-settings" class="btn btn-glass"
+                    style="flex:1; justify-content:center;">Einstellungen</button>
+            </div>
+        </div>
+    </div>
+    -->
+
+    <!-- Cookie Settings Modal (DISABLED)
+    <div id="cookie-settings-modal" class="modal-overlay">
+        <div class="modal-glass" style="max-width: 500px;">
+            <button class="modal-close-btn" onclick="closeCookieSettings()">&times;</button>
+            <div class="modal-content">
+                <h3>Cookie-Einstellungen</h3>
+                <p>Hier kannst du entscheiden, welche Cookies wir setzen dürfen.</p>
+
+                <div class="cookie-settings">
+                    <div class="cookie-option">
+                        <div class="cookie-label">
+                            <span>Essenzielle Cookies</span>
+                            <span class="badge">Immer aktiv</span>
+                        </div>
+                        <p>Notwendig für die grundlegende Funktion der Website (z.B. diese Einstellungen speichern).</p>
+                    </div>
+
+                    <div class="cookie-option">
+                        <div class="cookie-label">
+                            <span>Analyse (Google Analytics)</span>
+                            <label class="switch">
+                                <input type="checkbox" id="cookie-analytics" checked>
+                                <span class="slider round"></span>
+                            </label>
+                        </div>
+                        <p>Helfen uns zu verstehen, wie Besucher mit der Website interagieren.</p>
+                    </div>
+
+                    <div class="cookie-option">
+                        <div class="cookie-label">
+                            <span>Marketing</span>
+                            <label class="switch">
+                                <input type="checkbox" id="cookie-marketing">
+                                <span class="slider round"></span>
+                            </label>
+                        </div>
+                        <p>Werden verwendet, um Werbung relevanter für dich zu gestalten.</p>
+                    </div>
+                </div>
+
+                <div class="modal-actions">
+                    <button onclick="saveCookiePreferences()" class="btn btn-primary btn-stretch">Auswahl
+                        speichern</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    -->
+
+    <script>
+        // Inline script to avoid flash of unstyled content or delay
+        // Check if consent is already given
+        document.addEventListener("DOMContentLoaded", () => {
+            const consent = localStorage.getItem('vitalCookieConsent');
+            if (!consent) {
+                // Show Banner after small delay
+                setTimeout(() => {
+                    const banner = document.getElementById('cookie-banner');
+                    if (banner) banner.style.display = 'block';
+                }, 1000);
+            }
+        });
+    </script>
+</body>
+
+</html>
