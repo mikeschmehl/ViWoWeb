@@ -239,7 +239,7 @@
                         <ul>
                             <li><a href="index.html#faq">FAQ</a></li>
                             <li>
-                                <a href="assets/documents/Vital_Workflow_Whitepaper_.pdf" download>Whitepaper <svg
+                                <a href="assets/documents/VitalWorkflow_Whitepaper%20(2).pdf" download>Whitepaper <svg
                                         width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                                         stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
                                         style="margin-left:4px; vertical-align:middle; opacity:0.7;">
@@ -381,89 +381,7 @@
         </div>
     </div>
 
-    <!-- Cookie Banner (DISABLED) -->
-    <!--
-    <div id="cookie-banner" class="cookie-banner">
-        <div class="cookie-content">
-            <h3>Wir nutzen Cookies 🍪</h3>
-            <p>Wir verwenden Cookies, um dein Erlebnis zu verbessern und anonyme Nutzungsstatistiken zu erstellen. Du
-                kannst selbst entscheiden, welche Cookies du zulassen möchtest.</p>
-            <div class="cookie-actions">
-                <button id="accept-all-cookies" class="btn btn-primary" style="flex:1; justify-content:center;">Alle
-                    akzeptieren</button>
-                <button id="reject-cookies" class="btn btn-white" style="flex:1; justify-content:center;">Nur
-                    essenzielle</button>
-                <button id="open-cookie-settings" class="btn btn-glass"
-                    style="flex:1; justify-content:center;">Einstellungen</button>
-            </div>
-        </div>
-    </div>
-    -->
 
-    <!-- Cookie Settings Modal -->
-    <div id="cookie-settings-modal" class="modal-overlay">
-        <div class="modal-glass">
-            <button class="modal-close-btn" onclick="closeCookieSettings()">&times;</button>
-            <div class="modal-content">
-                <h3>Cookie-Einstellungen</h3>
-                <p>Hier kannst du entscheiden, welche Cookies wir setzen dürfen.</p>
-
-                <div class="cookie-settings">
-                    <!-- Essential -->
-                    <div class="cookie-option">
-                        <div class="cookie-label">
-                            <h4>Essenziell</h4>
-                            <p>Notwendig für die Grundfunktionen der Website.</p>
-                        </div>
-                        <label class="switch">
-                            <input type="checkbox" checked disabled>
-                            <span class="slider"></span>
-                        </label>
-                    </div>
-
-                    <!-- Analytics -->
-                    <div class="cookie-option">
-                        <div class="cookie-label">
-                            <h4>Analyse & Statistik</h4>
-                            <p>Hilft uns zu verstehen, wie die Website genutzt wird (anonym).</p>
-                        </div>
-                        <label class="switch">
-                            <input type="checkbox" id="cookie-analytics" checked>
-                            <span class="slider"></span>
-                        </label>
-                    </div>
-
-                    <!-- Marketing -->
-                    <div class="cookie-option">
-                        <div class="cookie-label">
-                            <h4>Marketing</h4>
-                            <p>Ermöglicht personalisierte Inhalte (aktuell nicht genutzt).</p>
-                        </div>
-                        <label class="switch">
-                            <input type="checkbox" id="cookie-marketing">
-                            <span class="slider"></span>
-                        </label>
-                    </div>
-                </div>
-
-                <div style="margin-top:24px;">
-                    <button onclick="saveCookiePreferences()" class="btn btn-primary btn-stretch">Auswahl
-                        speichern</button>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <script>
-        document.addEventListener("DOMContentLoaded", () => {
-            const consent = localStorage.getItem('vitalCookieConsent');
-            if (!consent) {
-                setTimeout(() => {
-                    document.getElementById('cookie-banner').style.display = 'block';
-                }, 1000);
-            }
-        });
-    </script>
 </body>
 
 </html>

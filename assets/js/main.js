@@ -1,34 +1,6 @@
 // FAQ Switch & Akkordeon Funktionalität
 document.addEventListener('DOMContentLoaded', function () {
-    // --- LENIS SMOOTH SCROLL ---
-    if (typeof Lenis !== 'undefined') {
-        const lenis = new Lenis({
-            duration: 1.2,
-            easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-            direction: 'vertical',
-            gestureDirection: 'vertical',
-            smooth: true,
-            mouseMultiplier: 1,
-            smoothTouch: false,
-            touchMultiplier: 2,
-        });
-
-
-
-        // Integrate GSAP ScrollTrigger with Lenis
-        if (typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined') {
-            gsap.ticker.add((time) => {
-                lenis.raf(time * 1000);
-            });
-            gsap.ticker.lagSmoothing(0);
-        }
-
-        // Anchor Link Support handled below in GSAP block
-        // document.querySelectorAll('a[href^="#"]').forEach(...) REMOVED
-
-        // Expose lenis to window if needed
-        window.lenis = lenis;
-    }
+    // Lenis is now globally initialized in animations.js
 
     // FAQ Daten
     // FAQ Daten (Whitepaper-Optimized)
@@ -137,6 +109,7 @@ document.addEventListener('DOMContentLoaded', function () {
 document.addEventListener('DOMContentLoaded', () => {
 
 
+    // Liquid Glass Navbar SCROLL Effekte
     const header = document.getElementById('header');
     if (header) {
         window.addEventListener('scroll', () => {
@@ -147,66 +120,6 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         });
     }
-
-    // Liquid Sliding Pill Effect (Enhanced with Scroll Spy)
-    const navLinks = document.querySelector('.nav-links');
-    const links = document.querySelectorAll('.nav-links a');
-    let activeLink = null;
-
-    function movePill(targetLink) {
-        if (!navLinks || !targetLink) return;
-        const rect = targetLink.getBoundingClientRect();
-        const navRect = navLinks.getBoundingClientRect();
-
-        navLinks.style.setProperty('--pill-left', `${rect.left - navRect.left}px`);
-        navLinks.style.setProperty('--pill-width', `${rect.width}px`);
-        navLinks.style.setProperty('--pill-height', `${rect.height}px`);
-        navLinks.style.setProperty('--pill-top', `${rect.top - navRect.top}px`);
-        navLinks.classList.add('has-active');
-    }
-
-    if (navLinks && links.length > 0) {
-        links.forEach(link => {
-            link.addEventListener('mouseenter', () => movePill(link));
-        });
-
-        navLinks.addEventListener('mouseleave', () => {
-            if (activeLink) {
-                movePill(activeLink);
-            } else {
-                navLinks.classList.remove('has-active');
-            }
-        });
-    }
-
-    // Scroll Spy
-    const sections = document.querySelectorAll('section'); // Select all sections
-    const spyOptions = {
-        root: null,
-        rootMargin: '-30% 0px -60% 0px', // Active when element is in the "visual center"
-        threshold: 0
-    };
-
-    const scrollObserver = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                const id = entry.target.getAttribute('id');
-                if (id) {
-                    // Try to find matching link
-                    const link = document.querySelector(`.nav-links a[href="#${id}"]`);
-                    if (link) {
-                        activeLink = link;
-                        // Only move pill if NOT hovering
-                        if (!navLinks.matches(':hover')) {
-                            movePill(link);
-                        }
-                    }
-                }
-            }
-        });
-    }, spyOptions);
-
-    sections.forEach(section => scrollObserver.observe(section));
 });
 // Scroll Animation Observer (Liquid Blur Reveal)
 const observerOptions = {
@@ -238,10 +151,7 @@ setTimeout(() => {
 
 // GSAP Scroll Animation for Cycle Section
 if (typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined') {
-    gsap.registerPlugin(ScrollTrigger);
-    if (typeof ScrollToPlugin !== 'undefined') {
-        gsap.registerPlugin(ScrollToPlugin);
-    }
+    // Plugins registered in animations.js
 
     // Smooth Scroll for Navigation Links with Lenis Integration
     document.querySelectorAll('a[href^="#"]').forEach(anchor => {
@@ -256,20 +166,13 @@ if (typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined') {
 
             // FIXED: Use Lenis for scrolling if available
             if (window.lenis) {
-                // Special handling for #science (pinned section)
-                if (targetId === '#science') {
-                    // Try to scroll to the trigger start point with a small offset
-                    // We want to land exactly where the pinning starts logic is sensible 
-                    // OR we want to land where the content is visible.
-
-                    // Simple approach: The pin starts at "top top+=80".
-                    // So we scroll to the element position roughly.
-                    // But Lenis handles pins well. Let's just scroll to the section with offset.
-
+                // Special handling for sections that might have pinning or offset issues
+                if (['#how', '#why', '#pricing', '#faq'].includes(targetId)) {
                     window.lenis.scrollTo(targetElement, {
                         offset: -100, // Header offset
-                        duration: 1.2,
-                        lock: true // Prevent user interruption if needed, or false
+                        duration: 1.5,
+                        easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+                        lock: true
                     });
                 } else {
                     // Standard scroll for others
@@ -294,10 +197,63 @@ if (typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined') {
         });
     });
 
+    // --- SCROLLSPY LOGIC ---
+    const navLinks = document.querySelectorAll('.nav-links a[href^="#"]');
+    
+    // Define the ranges for each nav link
+    const spySettings = [
+        { id: '#why', next: '#how' },
+        { id: '#how', next: '#pricing' },
+        { id: '#pricing', next: '#faq' },
+        { id: '#faq', next: null }
+    ];
+
+    spySettings.forEach(config => {
+        const section = document.querySelector(config.id);
+        const nextSection = config.next ? document.querySelector(config.next) : null;
+        
+        if (section) {
+            ScrollTrigger.create({
+                trigger: section,
+                endTrigger: nextSection || section,
+                start: "top center",
+                end: nextSection ? "top center" : "bottom center",
+                onToggle: self => {
+                    if (self.isActive) {
+                        navLinks.forEach(link => {
+                            if (link.getAttribute('href') === config.id) {
+                                link.classList.add('active');
+                            } else {
+                                link.classList.remove('active');
+                            }
+                        });
+                    }
+                },
+                // For pinned sections, we must ensure the calculation accounts for the pin-spacer
+                invalidateOnRefresh: true 
+            });
+        }
+    });
+
+    // Handle Hero Section (Reset)
+    const heroSection = document.querySelector('#hero');
+    if (heroSection) {
+        ScrollTrigger.create({
+            trigger: heroSection,
+            start: "top top",
+            end: "bottom top", 
+            onToggle: self => {
+                if (self.isActive) {
+                    navLinks.forEach(link => link.classList.remove('active'));
+                }
+            }
+        });
+    }
+
     const cycleWrapper = document.querySelector('.cycle-wrapper');
     const benefitsGrid = document.querySelector('.benefits-grid');
-    const sectionHeader = document.querySelector('#how .section-header');
-    const scienceSection = document.querySelector('#science');
+    const sectionHeader = document.querySelector('#why .section-header');
+    const roadmapSection = document.querySelector('#how');
 
     if (cycleWrapper && benefitsGrid) {
         gsap.set(cycleWrapper, { transformOrigin: "center top", overflow: "hidden" });
@@ -305,13 +261,13 @@ if (typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined') {
 
         const tl = gsap.timeline({
             scrollTrigger: {
-                id: "how-pin",
-                trigger: "#how",
+                id: "why-pin",
+                trigger: "#why",
                 start: "top top+=80",
                 end: "+=800",
                 scrub: 1,
                 pin: true,
-                anticipatePin: 1,
+                refreshPriority: 4,
                 invalidateOnRefresh: true
             }
         });
@@ -331,8 +287,8 @@ if (typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined') {
                 ease: "none"
             }, "<");
 
-        if (scienceSection) {
-            tl.to(scienceSection, {
+        if (roadmapSection) {
+            tl.to(roadmapSection, {
                 marginTop: -cycleHeight,
                 duration: 1,
                 ease: "none"
@@ -435,88 +391,6 @@ if (prevBtn && nextBtn) {
     }
 }
 
-/* --- 3D Chip Card Tilt Effect --- */
-const cards = document.querySelectorAll(".pricing-card-v2__image");
-
-if (window.matchMedia("(hover: hover)").matches) {
-    cards.forEach(card => {
-        card.addEventListener("mousemove", (e) => {
-            // Optimize: Use requestAnimationFrame
-            requestAnimationFrame(() => {
-                const rect = card.getBoundingClientRect();
-                const x = e.clientX - rect.left;
-                const y = e.clientY - rect.top;
-
-                // Calculate center
-                const centerX = rect.width / 2;
-                const centerY = rect.height / 2;
-
-                // Calculate tilt degrees (max 20deg)
-                const rotateX = ((y - centerY) / centerY) * -20;
-                const rotateY = ((x - centerX) / centerX) * 20;
-
-                // Apply transform with perspective
-                card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale3d(1.05, 1.05, 1.05)`;
-            });
-        });
-
-        card.addEventListener("mouseleave", () => {
-            // Reset state
-            card.style.transform = "perspective(1000px) rotateX(0) rotateY(0) scale3d(1, 1, 1)";
-            // Add transition for smooth return
-            card.style.transition = "transform 0.5s ease";
-        });
-
-        card.addEventListener("mouseenter", () => {
-            // Remove transition during movement for instant response
-            card.style.transition = "none";
-        });
-    });
-}
-
-/* --- FULL 3D CARD INTERACTION --- */
-// Target the full card container now
-const fullCards = document.querySelectorAll(".full-3d-card");
-
-if (window.matchMedia("(hover: hover)").matches) {
-    fullCards.forEach(card => {
-        card.addEventListener("mousemove", (e) => {
-            const rect = card.getBoundingClientRect();
-            const x = e.clientX - rect.left;
-            const y = e.clientY - rect.top;
-
-            const centerX = rect.width / 2;
-            const centerY = rect.height / 2;
-
-            // Softer tilt for larger object (max 8deg)
-            const rotateX = ((y - centerY) / centerY) * -8;
-            const rotateY = ((x - centerX) / centerX) * 8;
-
-            card.style.transition = "none";
-            // 60px translateZ gives it "volume" in perspective
-            card.style.transform = `rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale3d(1.02, 1.02, 1.02)`;
-
-            // Adjust shine position based on mouse
-            const shine = card.querySelector('.card-shine');
-            if (shine) {
-                const moveX = ((x - centerX) / centerX) * -20;
-                const moveY = ((y - centerY) / centerY) * -20;
-                shine.style.backgroundPosition = `${moveX}% ${moveY}%`;
-            }
-        });
-
-        card.addEventListener("mouseleave", () => {
-            card.style.transition = "transform 0.6s cubic-bezier(0.23, 1, 0.32, 1)";
-            card.style.transform = "rotateX(0) rotateY(0) scale3d(1, 1, 1)";
-        });
-
-        card.addEventListener("mouseenter", () => {
-            // instant engage
-            card.style.transition = "none";
-        });
-    });
-}
-
 /* --- REALISTIC CREDIT CARD TILT EFFECT --- */
 const creditCards = document.querySelectorAll(".credit-card-3d");
 
@@ -565,57 +439,6 @@ if (window.matchMedia("(hover: hover)").matches) {
         });
     });
 }
-
-/* --- Continuous Marquee Loop for Impact Carousel (CSS Animation) --- */
-document.addEventListener('DOMContentLoaded', function () {
-    const carousel = document.querySelector('.impact-grid');
-    if (!carousel) return;
-
-    // Create a track wrapper if not already present
-    // We want: .impact-grid (overflow hidden) -> .marquee-track (flex, animates) -> Items
-
-    // Check if we already wrapped it (prevent double run)
-    if (carousel.querySelector('.marquee-track')) return;
-
-    const originalChildren = Array.from(carousel.children);
-
-    // Create track
-    const track = document.createElement('div');
-    track.className = 'marquee-track';
-
-    // Move originals to track
-    originalChildren.forEach(child => track.appendChild(child));
-
-    // Clone originals once for seamless loop (A + A)
-    // If we animate from 0% -> -50%, we need 2 sets total.
-    // If screen is huge, we might need more. Safe bet: Original + Clone + Clone (3 sets) 
-    // and animate 0 -> -33.33%? Or just ensure the track is very long.
-    // Standard: Original set width > screen width. 
-    // Let's do Original + Original. If original is small, we duplicate more.
-
-    // Simple heuristic: Duplicate enough to cover 2x screen width at least?
-    // Let's correct the loop:
-    // We want to translate -100% of the *original* content width.
-    // So we need [Original][Clone] and we move to the left by width of [Original].
-    // Then it snaps back to 0.
-
-    // Append first set of clones
-    originalChildren.forEach(child => {
-        const clone = child.cloneNode(true);
-        clone.setAttribute('aria-hidden', 'true');
-        track.appendChild(clone);
-    });
-
-    // Append track to carousel
-    carousel.appendChild(track);
-
-    // Pause on hover
-    carousel.addEventListener('mouseenter', () => track.style.animationPlayState = 'paused');
-    carousel.addEventListener('mouseleave', () => track.style.animationPlayState = 'running');
-    carousel.addEventListener('touchstart', () => track.style.animationPlayState = 'paused', { passive: true });
-    carousel.addEventListener('touchend', () => { setTimeout(() => track.style.animationPlayState = 'running', 500); });
-});
-
 
 /* --- Mobile Menu Logic --- */
 document.addEventListener('DOMContentLoaded', () => {
@@ -701,30 +524,6 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 });
 
-// Handle Form Submit
-function handleContactSubmit() {
-    const form = document.querySelector('.contact-form');
-    const successMsg = document.querySelector('.success-message');
-
-    // Simulate API call
-    const submitBtn = form.querySelector('button[type="submit"]');
-    const originalText = submitBtn.innerHTML;
-
-    submitBtn.innerHTML = '<span>Wird gesendet...</span>';
-    submitBtn.disabled = true;
-
-    setTimeout(() => {
-        form.style.display = 'none';
-        successMsg.style.display = 'block';
-        submitBtn.innerHTML = originalText;
-        submitBtn.disabled = false;
-
-        // Reset form fields
-        form.reset();
-    }, 1500);
-}
-
-// Handle Form Submit with Formspree
 function handleContactSubmit() {
     const form = document.querySelector('.contact-form');
     const submitBtn = form.querySelector('button[type="submit"]');
@@ -779,344 +578,22 @@ function handleContactSubmit() {
     });
 }
 
-/* --- ROI CALCULATOR LOGIC --- */
-document.addEventListener('DOMContentLoaded', () => {
-    const inputs = {
-        employees: document.getElementById('roi-employees'),
-        employeesSlider: document.getElementById('roi-employees-slider'),
-        salary: document.getElementById('roi-salary'),
-        factor: document.getElementById('roi-factor'),
-        revenue: document.getElementById('roi-revenue')
-    };
-
-    const display = {
-        total: document.getElementById('roi-total-savings'),
-        directVal: document.getElementById('roi-direct-val'),
-        directBar: document.getElementById('roi-direct-bar'),
-        indirectVal: document.getElementById('roi-indirect-val'),
-        indirectBar: document.getElementById('roi-indirect-bar'),
-        turnoverVal: document.getElementById('roi-turnover-val'),
-        turnoverBar: document.getElementById('roi-turnover-bar'),
-        ratio: document.getElementById('roi-ratio'),
-        breakeven: document.getElementById('roi-breakeven')
-    };
-
-    const advancedToggle = document.getElementById('roi-advanced-toggle'); // New Checkbox
-    const advancedSection = document.getElementById('roi-advanced-inputs');
-
-    // Store previous values for animation (Must be declared before usage)
-    const previousValues = {
-        total: 0,
-        direct: 0,
-        indirect: 0,
-        turnover: 0
-    };
-
-    if (!inputs.employees) return; // Guard clause
-
-    // Toggle Advanced
-    if (advancedToggle) {
-        advancedToggle.addEventListener('change', () => {
-            const isChecked = advancedToggle.checked;
-            advancedSection.style.display = isChecked ? 'block' : 'none';
-            calculateROI(); // Recalculate immediately
-        });
-    }
-
-    // Sync Slider & Input
-    inputs.employeesSlider.addEventListener('input', (e) => {
-        inputs.employees.value = e.target.value;
-        triggerHaptic(); // Haptic Tick
-        calculateROI();
-    });
-
-    inputs.employees.addEventListener('input', (e) => {
-        inputs.employeesSlider.value = e.target.value;
-        calculateROI();
-    });
-
-    // Event Listeners for other inputs
-    inputs.salary.addEventListener('input', () => { calculateROI(); }); // No haptic on text input usually (keyboard handles it)
-    inputs.factor.addEventListener('input', () => { calculateROI(); });
-    inputs.revenue.addEventListener('input', () => { calculateROI(); });
-
-    // Initial Calc
-    calculateROI();
-
-    function calculateROI() {
-        // 1. Get Values
-        const employees = parseFloat(inputs.employees.value) || 0;
-        const salary = parseFloat(inputs.salary.value) || 0;
-
-        // Advanced Logic: Check if toggle exists and is checked
-        const useAdvanced = document.getElementById('roi-advanced-toggle')?.checked || false;
-
-        const factor = useAdvanced ? (parseFloat(inputs.factor.value) || 1.25) : 1.2; // Default 20% overhead if simple
-        const revenuePerEmp = useAdvanced ? (parseFloat(inputs.revenue.value) || 0) : 0; // No indirect if simple
-
-        // 2. Constants / Assumptions
-        const workDays = 250;
-        const avgSickDays = 20.1; // Benchmark
-        const reductionPotential = 0.25; // 25% Reduction
-
-        // Turnover Assumptions (Advanced Only)
-        let turnoverSavings = 0;
-        if (useAdvanced) {
-            const turnoverRate = 0.15; // 15% Fluktuation
-            const turnoverReduction = 0.10; // 10% weniger Fluktuation
-            const costToReplaceFactor = 0.5; // Kostet 50% eines Jahresgehalts
-
-            const savedExits = employees * turnoverRate * turnoverReduction;
-            const costPerExit = salary * costToReplaceFactor;
-            turnoverSavings = savedExits * costPerExit;
-        }
-
-        // 3. Calculation Logic (Savings)
-
-        // A) Direct Costs (Lohnfortzahlung)
-        const probSickDaysSaved = employees * avgSickDays * reductionPotential;
-        const dailyCost = (salary * factor) / workDays;
-        const directSavings = dailyCost * probSickDaysSaved;
-
-        // B) Indirect Costs (Produktivität / Umsatz) - Only if Advanced
-        const dailyRevenue = revenuePerEmp / workDays;
-        const indirectSavings = dailyRevenue * probSickDaysSaved;
-
-        // Total
-        const totalSavings = directSavings + indirectSavings + turnoverSavings;
-
-        // ROI & Break-Even (Estimation)
-        // Cost of Tool (Hypothetical: 25€ per Employee per Month - Vital Pionier)
-        const annualCost = employees * 25 * 12;
-
-        // ROI Ratio
-        const roiRatio = annualCost > 0 ? (totalSavings / annualCost) : 0;
-
-        // Break Even point (Months)
-        // Monthly Savings = Total / 12
-        // Monthly Cost = AnnualCost / 12
-        // Actually: How many months of COST does it take to equal the SAVINGS? 
-        // No, Break Even Time = Cost / (Savings / 12) -> Months until investment is paid back
-        const monthsToBreakEven = totalSavings > 0 ? (annualCost / (totalSavings / 12)) : 0;
-
-
-        // 4. Update UI with Animation
-        animateValue(display.total, previousValues.total, totalSavings, 500);
-        animateValue(display.directVal, previousValues.direct, directSavings, 400);
-        animateValue(display.indirectVal, previousValues.indirect, indirectSavings, 400);
-        animateValue(display.turnoverVal, previousValues.turnover, turnoverSavings, 400);
-
-        // Update Stored Previous Values
-        previousValues.total = totalSavings;
-        previousValues.direct = directSavings;
-        previousValues.indirect = indirectSavings;
-        previousValues.turnover = turnoverSavings;
-
-        // Bars (Normalize to 100% of Total for visual distribution)
-        // Check for NaN or 0
-        const totalForBars = totalSavings > 0 ? totalSavings : 1;
-
-        display.directBar.style.width = `${(directSavings / totalForBars) * 100}%`;
-        display.indirectBar.style.width = `${(indirectSavings / totalForBars) * 100}%`;
-        display.turnoverBar.style.width = `${(turnoverSavings / totalForBars) * 100}%`;
-
-        display.ratio.textContent = `1 : ${roiRatio.toFixed(1)}`;
-        // If ROI is very high, Break Even is very low.
-        display.breakeven.textContent = monthsToBreakEven < 0.1 ? "< 1 Monat" : `${monthsToBreakEven.toFixed(1)} Monate`;
-    }
-
-    function formatCurrency(val) {
-        return new Intl.NumberFormat('de-DE', { style: 'currency', currency: 'EUR', maximumFractionDigits: 0 }).format(val);
-    }
-
-    function triggerHaptic() {
-        if (navigator.vibrate) {
-            navigator.vibrate(5); // Ultra short tick
-        }
-    }
-
-    function animateValue(element, start, end, duration) {
-        if (start === end) return;
-        const startTime = performance.now();
-
-        function update(currentTime) {
-            const elapsed = currentTime - startTime;
-            const progress = Math.min(elapsed / duration, 1);
-
-            // EaseOutExpo or similar for smooth landing
-            const ease = 1 - Math.pow(2, -10 * progress);
-
-            const current = start + (end - start) * ease;
-            element.textContent = formatCurrency(current);
-
-            if (progress < 1) {
-                requestAnimationFrame(update);
-            }
-        }
-        requestAnimationFrame(update);
-    }
-});
-
-/* --- DATA SAFE MOUSE EFFECT --- */
+/* --- DATA SAFE SPOTLIGHT EFFECT --- */
 document.addEventListener('DOMContentLoaded', () => {
     const dataSafeSection = document.getElementById('data-safe');
     if (!dataSafeSection) return;
 
-    let lastTime = 0;
     let ticking = false;
-    let mouseX = 0;
-    let mouseY = 0;
-
-    // Correctly scoped variables outside the handler
-    let rect = dataSafeSection.getBoundingClientRect();
-
-    // Update rect on scroll/resize
-    window.addEventListener('resize', () => { rect = dataSafeSection.getBoundingClientRect(); });
-    window.addEventListener('scroll', () => { rect = dataSafeSection.getBoundingClientRect(); }, { passive: true });
-
-
 
     dataSafeSection.addEventListener('mousemove', (e) => {
-        // Use cached rect
-        mouseX = e.clientX - rect.left;
-        mouseY = e.clientY - rect.top;
-
-        // 1. Optimize Mask Update (CSS Variables)
         if (!ticking) {
             window.requestAnimationFrame(() => {
-                dataSafeSection.style.setProperty('--mouse-x', `${mouseX}px`);
-                dataSafeSection.style.setProperty('--mouse-y', `${mouseY}px`);
+                const rect = dataSafeSection.getBoundingClientRect();
+                dataSafeSection.style.setProperty('--mouse-x', `${e.clientX - rect.left}px`);
+                dataSafeSection.style.setProperty('--mouse-y', `${e.clientY - rect.top}px`);
                 ticking = false;
             });
             ticking = true;
-        }
-
-        // 2. Matrix Binary Trail (Throttled)
-        const now = Date.now();
-        // Throttle to 40ms (25fps) for better density without spamming
-        if (now - lastTime > 40) {
-            createMatrixDigit(e.clientX, e.clientY);
-            lastTime = now;
-        }
-    });
-
-    // Object Pooling or just lightweight creation?
-    // Let's create a container once to avoid body reflows if possible, or just append to body but fixed
-    // Since they are fixed, appending to body is fine, but let's batch if possible.
-    // Actually, simple creation is fast enough if not forcing layout.
-
-    function createMatrixDigit(x, y) {
-        // Drop non-visible digits early or limit count?
-        // Let's just keep it simple but ensure no layout reads happen here.
-
-        const digit = document.createElement('span');
-        digit.className = 'matrix-digit'; // usage simple className
-        digit.textContent = Math.random() > 0.5 ? '1' : '0'; // textContent is faster than innerText
-
-        // Random slight offset
-        const offsetX = (Math.random() - 0.5) * 20;
-        const offsetY = (Math.random() - 0.5) * 20;
-
-        // Use CSS textContent/styles directly
-        // Batch style writes
-        digit.style.left = `${x + offsetX}px`;
-        digit.style.top = `${y + offsetY}px`;
-
-        if (Math.random() > 0.7) {
-            digit.style.color = '#4ade80';
-        }
-
-        document.body.appendChild(digit);
-
-        setTimeout(() => {
-            digit.remove();
-        }, 1000);
-    }
-
-    // Cookie Logic Disabled
-    const cookieBanner = null;
-    const cookieSettingsModal = null;
-    const analyticsToggle = null;
-    const marketingToggle = null;
-
-
-    function hideBanner() {
-        if (cookieBanner) cookieBanner.style.display = 'none';
-    }
-
-    function openCookieSettings() {
-        return; // Disabled
-        /*
-        // Load current prefs
-        const current = JSON.parse(localStorage.getItem('vitalCookieConsent'));
-        if (current) {
-            analyticsToggle.checked = current.analytics;
-            marketingToggle.checked = current.marketing;
-        }
-        */
-        if (cookieSettingsModal) {
-            cookieSettingsModal.classList.add('active'); // Reusing modal logic if compatible, or just display block
-            // Since we utilize the same modal-overlay class, we might need to handle visibility manually if unique
-            cookieSettingsModal.style.visibility = 'visible';
-            cookieSettingsModal.style.opacity = '1';
-        }
-    }
-
-    function closeCookieSettings() {
-        if (cookieSettingsModal) {
-            cookieSettingsModal.style.opacity = '0';
-            cookieSettingsModal.style.visibility = 'hidden';
-        }
-    }
-
-    function saveCookiePreferences() {
-        const consent = {
-            essential: true,
-            analytics: analyticsToggle.checked,
-            marketing: marketingToggle.checked,
-            timestamp: new Date().toISOString()
-        };
-        setCookieConsent(consent);
-        closeCookieSettings();
-    }
-
-    // Event Listeners
-    // Event Listeners (Disabled as variables are commented out above)
-    /*
-    if (acceptAllBtn) {
-        acceptAllBtn.addEventListener('click', () => {
-            setCookieConsent({ essential: true, analytics: true, marketing: true, timestamp: new Date().toISOString() });
-        });
-    }
-     
-    if (rejectBtn) {
-        rejectBtn.addEventListener('click', () => {
-            setCookieConsent({ essential: true, analytics: false, marketing: false, timestamp: new Date().toISOString() });
-        });
-    }
-     
-    if (openSettingsBtn) {
-        openSettingsBtn.addEventListener('click', openCookieSettings);
-    }
-    */
-
-    // Make sure global scope functions are available if used in HTML onclick (bad practice but robust here)
-    window.closeCookieSettings = closeCookieSettings;
-    window.saveCookiePreferences = saveCookiePreferences;
-    window.openCookieSettings = openCookieSettings;
-}); // Close DataSafe/Cookie DOMContentLoaded
-
-// Hook up Footer Link
-// We need to find the link. It currently has href="#" with text "Cookie-Einstellungen"
-document.addEventListener('DOMContentLoaded', () => {
-    const links = document.querySelectorAll('footer a');
-    links.forEach(link => {
-        if (link.textContent.includes('Cookie-Einstellungen')) {
-            link.href = "javascript:void(0)";
-            link.addEventListener('click', (e) => {
-                e.preventDefault();
-                openCookieSettings();
-            });
         }
     });
 });
@@ -1215,15 +692,20 @@ document.addEventListener('DOMContentLoaded', () => {
         const tl = gsap.timeline({ defaults: { ease: "power3.out" } });
 
         // Initial State
-        gsap.set('.hero-title, .hero-sub, .hero-buttons', { autoAlpha: 0, y: 30 });
+        gsap.set('.hero-title, .hero-sub-text, .hero-cta-group', { autoAlpha: 0, y: 30 });
 
         // Animation Sequence
         tl.to('.hero-title', { duration: 1, autoAlpha: 1, y: 0, delay: 0.2 })
-            .to('.hero-sub', { duration: 1, autoAlpha: 1, y: 0 }, "-=0.8")
-            .to('.hero-buttons', { duration: 1, autoAlpha: 1, y: 0 }, "-=0.8");
+            .to('.hero-sub-text', { duration: 1, autoAlpha: 1, y: 0 }, "-=0.8")
+            .to('.hero-cta-group', { duration: 1, autoAlpha: 1, y: 0 }, "-=0.8");
 
         // Optional: Animate the circle separately via GSAP if CSS isn't enough, 
         // but CSS keyframes handle the continuous pulse loop better.
     }
 });
+
+// Final GSAP / ScrollTrigger refresh for all pinned offsets
+setTimeout(() => {
+    if (typeof ScrollTrigger !== 'undefined') ScrollTrigger.refresh();
+}, 1000);
 
