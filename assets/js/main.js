@@ -8,11 +8,11 @@ document.addEventListener('DOMContentLoaded', function () {
         decision: [
             { q: 'Was unterscheidet VRP von klassischem BGM?', a: 'Unser Ansatz "Versäumnis-Reduktion & Prävention" (VRP) ist datengesteuert und kontinuierlich. Statt einmaliger Workshops bieten wir eine 360°-Lösung, die Fehlzeiten nachweislich um bis zu 25% senkt.' },
             { q: 'Welchen ROI können wir realistisch erwarten?', a: 'Studien belegen einen ROI zwischen 3:1 und 5:1 für digital unterstütztes BGM. Durch Senkung von Präsentismus und Fluktuation amortisiert sich die Investition oft in unter 4 Monaten.' },
-            { q: 'Wie wirkt sich das auf das Employer Branding aus?', a: 'Sie positionieren sich als "Caring Company". Das digitale Benefit-System und die moderne Gesundheitskultur steigern die Attraktivität für Fachkräfte massiv.' },
+            { q: 'Wie wirkt sich das auf das Employer Branding aus?', a: 'Du positionierst dich als "Caring Company". Das digitale Benefit-System und die moderne Gesundheitskultur steigern die Attraktivität für Fachkräfte massiv.' },
             { q: 'Ist das System steuerlich förderbar?', a: 'Ja, Maßnahmen können oft über den Steuerfreibetrag (§ 3 Nr. 34 EStG, bis 600€/Jahr) oder die Sachbezugsfreigrenze (§ 8 Abs. 2 EStG, 50€/Monat) abgebildet werden.' }
         ],
         tech: [
-            { q: 'Wie garantieren Sie Datensicherheit (ISO/TEE)?', a: 'Wir nutzen TEE (Trusted Execution Environments) für die Datenverarbeitung. Hosting erfolgt ausschließlich in Frankfurt (ISO 27001). Das Zero-Knowledge-Prinzip garantiert, dass Rohdaten nie unverschlüsselt einsehbar sind.' },
+            { q: 'Wie garantiert ihr Datensicherheit (ISO/TEE)?', a: 'Wir nutzen TEE (Trusted Execution Environments) für die Datenverarbeitung. Hosting erfolgt ausschließlich in Frankfurt (ISO 27001). Das Zero-Knowledge-Prinzip garantiert, dass Rohdaten nie unverschlüsselt einsehbar sind.' },
             { q: 'Wie funktioniert die Wearable-Integration?', a: 'Über unsere universelle OAuth-API binden wir Apple Health, Garmin, Fitbit und Google nativ an. Das ermöglicht "Bring Your Own Device" ohne Hardware-Rollout-Kosten.' },
             { q: 'Wie viel Aufwand hat die HR-Abteilung?', a: 'Minimal. Das Onboarding läuft automatisiert via Access-Keys. Reportings sind aggregiert und DSGVO-konform voreingestellt. Kein manueller Verwaltungsaufwand.' }
         ],
@@ -164,25 +164,36 @@ if (typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined') {
 
             e.preventDefault();
 
-            // FIXED: Use Lenis for scrolling if available
-            if (window.lenis) {
-                // Special handling for sections that might have pinning or offset issues
+            // Check if this link is inside a GSAP-pinned section
+            const isPinnedContext = !!this.closest('.roadmap-section, .roadmap-sticky-container');
+
+            if (isPinnedContext && window.lenis) {
+                // For links inside pinned sections: use GSAP ScrollToPlugin
+                // which properly accounts for pin-spacer offsets
+                const allTriggers = ScrollTrigger.getAll();
+                allTriggers.forEach(st => st.refresh());
+
+                window.lenis.scrollTo(targetElement, {
+                    offset: -100,
+                    duration: 2.0,
+                    easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+                    force: true
+                });
+            } else if (window.lenis) {
                 if (['#how', '#why', '#pricing', '#faq'].includes(targetId)) {
                     window.lenis.scrollTo(targetElement, {
-                        offset: -100, // Header offset
+                        offset: -100,
                         duration: 1.5,
                         easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
                         lock: true
                     });
                 } else {
-                    // Standard scroll for others
                     window.lenis.scrollTo(targetElement, {
-                        offset: -100, // Standard header offset
+                        offset: -100,
                         duration: 1.2
                     });
                 }
             } else {
-                // Fallback GSAP implementation (if Lenis fails for some reason)
                 const headerOffset = 100;
                 gsap.to(window, {
                     duration: 1.0,
@@ -572,7 +583,7 @@ function handleContactSubmit() {
         }
     }).catch(error => {
         // Network Error
-        alert("Netzwerkfehler. Bitte prüfen Sie Ihre Verbindung.");
+        alert("Netzwerkfehler. Bitte prüfe deine Verbindung.");
         submitBtn.innerHTML = originalText;
         submitBtn.disabled = false;
     });
@@ -708,4 +719,48 @@ document.addEventListener('DOMContentLoaded', () => {
 setTimeout(() => {
     if (typeof ScrollTrigger !== 'undefined') ScrollTrigger.refresh();
 }, 1000);
+
+/* --- TYPEWRITER SUBTITLE EFFECT --- */
+document.addEventListener('DOMContentLoaded', () => {
+    const twElements = document.querySelectorAll('.typewriter-sub[data-typewriter-text]');
+    if (!twElements.length) return;
+
+    const twObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (!entry.isIntersecting) return;
+            twObserver.unobserve(entry.target);
+            const el = entry.target;
+            const text = el.dataset.typewriterText;
+            let i = 0;
+            el.textContent = '';
+            const interval = setInterval(() => {
+                el.textContent = text.slice(0, i + 1);
+                i++;
+                if (i >= text.length) {
+                    clearInterval(interval);
+                    setTimeout(() => el.classList.add('done'), 1500);
+                }
+            }, 65);
+        });
+    }, { threshold: 0.5 });
+
+    twElements.forEach(el => twObserver.observe(el));
+});
+
+/* --- PRICING CARDS ENTRANCE ANIMATION --- */
+document.addEventListener('DOMContentLoaded', () => {
+    const pricingCards = document.querySelectorAll('.pricing-col--animated');
+    if (!pricingCards.length) return;
+
+    const pricingObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('is-visible');
+                pricingObserver.unobserve(entry.target);
+            }
+        });
+    }, { threshold: 0.15, rootMargin: '0px 0px -50px 0px' });
+
+    pricingCards.forEach(card => pricingObserver.observe(card));
+});
 

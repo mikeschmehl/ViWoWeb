@@ -183,6 +183,8 @@ document.addEventListener("DOMContentLoaded", () => {
                 });
             }
 
+            const ctaBtn = document.querySelector('.roadmap-cta-btn');
+
             lineTween.eventCallback("onUpdate", function() {
                 const p = this.progress();
                 nodes.forEach((node, i) => {
@@ -199,10 +201,15 @@ document.addEventListener("DOMContentLoaded", () => {
                         if (isActive) {
                             pointsTween.play();
                         } else {
-                            pointsTween.pause(0); // reset if scrolling back
+                            pointsTween.pause(0);
                         }
                     }
                 });
+
+                // CTA glow at 4th threshold (separate, since CTA is no longer a .roadmap-node)
+                if (ctaBtn) {
+                    ctaBtn.classList.toggle("glow-active", p >= thresholds[3]);
+                }
             });
         }
 
@@ -321,19 +328,26 @@ document.addEventListener("DOMContentLoaded", () => {
                 }
             }
 
-            // Create the seamless loop!
             const loop = horizontalLoop(marqueeCards, {
                 paused: false,
                 repeat: -1,
-                speed: 1, // Adjusted speed to match 60s feel
-                draggable: true, // Native drag/swipe support!
-                paddingRight: 32 // Matches our CSS gap: 32px
+                speed: 0.8,
+                draggable: true,
+                paddingRight: 32
             });
             
-            // Stop on hover for better readability UX
+            let hoverTimeout = null;
             marqueeCards.forEach(card => {
-                card.addEventListener("mouseenter", () => loop.pause());
-                card.addEventListener("mouseleave", () => loop.play());
+                card.addEventListener("mouseenter", () => {
+                    clearTimeout(hoverTimeout);
+                    gsap.to(loop, { timeScale: 0, duration: 0.5, ease: "power2.out", overwrite: true });
+                });
+                card.addEventListener("mouseleave", () => {
+                    clearTimeout(hoverTimeout);
+                    hoverTimeout = setTimeout(() => {
+                        gsap.to(loop, { timeScale: 1, duration: 0.5, ease: "power2.in", overwrite: true });
+                    }, 100);
+                });
             });
         }
 
