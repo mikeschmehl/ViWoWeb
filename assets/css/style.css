@@ -269,9 +269,13 @@ img {
     text-align: center;
 }
 
-.btn:active,
+.btn:active:not(.roadmap-cta-btn),
 .btn-glass:active {
     transform: scale(0.96) !important;
+}
+
+.roadmap-cta-btn:active {
+    opacity: 0.85;
 }
 
 .btn-primary {
@@ -382,14 +386,12 @@ header.scrolled {
 }
 
 .logo {
-    font-family: var(--font-main);
+    font-family: 'Times New Roman', Times, serif;
     font-size: clamp(20px, 2.5vw, 24px);
-    /* Fluid logo size */
     font-weight: 700;
-    letter-spacing: -1px;
+    letter-spacing: 0.5px;
     color: #000;
     flex-shrink: 0;
-    /* Never shrink the logo itself */
     white-space: nowrap;
 }
 
@@ -816,62 +818,7 @@ header.scrolled {
 }
 
 /* --- TEUFELSKREIS ANIMATION --- */
-.cycle-container {
-    position: relative;
-    width: 100%;
-    max-width: 900px;
-    height: 500px;
-    margin: 0 auto;
-    padding: 20px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    overflow: visible;
-    border: 1px solid rgba(255, 255, 255, 0.15);
-    border-radius: 32px;
-    background: url('../images/cycle-bg.jpg') center/cover no-repeat;
-    box-shadow: 0 30px 60px -15px rgba(0, 0, 0, 0.5);
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
-}
-
-.cycle-arrows {
-    position: absolute;
-    top: 55%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    width: 100%;
-    height: 85%;
-    pointer-events: none;
-    filter: drop-shadow(0 10px 40px rgba(31, 38, 135, 0.12));
-}
-
-.pill-text text {
-    font-family: 'Inter', sans-serif;
-    text-shadow: 0 1px 2px rgba(255, 255, 255, 0.8);
-}
-
-.pill-shape {
-    transition: filter 0.4s ease;
-    filter: drop-shadow(0 4px 15px rgba(0, 0, 0, 0.06));
-}
-
-.glow-circle {
-    filter: blur(15px);
-    mix-blend-mode: screen;
-    opacity: 1;
-}
-
-.cycle-channel {
-    opacity: 1;
-}
-
-.cycle-pill {
-    position: absolute;
-    background: transparent;
-    backdrop-filter: blur(30px) saturate(200%);
-}
+/* Old cycle-container/pill styles removed (replaced by orbit design) */
 
 /* --- Benefits Grid --- */
 .benefits-grid {
@@ -1033,112 +980,7 @@ header.scrolled {
     }
 }
 
-.cycle-pill {
-    position: absolute;
-    background: transparent;
-    backdrop-filter: blur(30px) saturate(200%);
-    -webkit-backdrop-filter: blur(30px) saturate(200%);
-    border: none;
-    border-radius: 20px;
-    padding: 20px 24px;
-    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
-    max-width: 220px;
-    z-index: 10;
-}
-
-.pill-number {
-    display: inline-block;
-    width: 32px;
-    height: 32px;
-    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-    color: white;
-    border-radius: 50%;
-    text-align: center;
-    line-height: 32px;
-    font-weight: 600;
-    font-size: 16px;
-    margin-bottom: 12px;
-}
-
-.cycle-pill p {
-    font-size: 14px;
-    line-height: 1.6;
-    color: #333;
-    margin: 0;
-}
-
-.cycle-pill strong {
-    color: #000;
-    font-weight: 600;
-}
-
-/* Positionierung der Pills horizontal */
-.cycle-pill-1 {
-    top: 40px;
-    left: 50%;
-    transform: translateX(-50%);
-}
-
-.cycle-pill-2 {
-    top: 50%;
-    right: 20px;
-    transform: translateY(-50%);
-}
-
-.cycle-pill-3 {
-    bottom: 40px;
-    left: 50%;
-    transform: translateX(-50%);
-}
-
-.cycle-pill-4 {
-    top: 50%;
-    left: 20px;
-    transform: translateY(-50%);
-}
-
-@media (max-width: 768px) {
-    .cycle-container {
-        height: auto;
-        min-height: 400px;
-        aspect-ratio: 1/1;
-        max-width: 100%;
-    }
-
-    .cycle-arrows {
-        width: 100%;
-        height: 100%;
-        max-width: 350px;
-        max-height: 350px;
-    }
-
-    .cycle-pill {
-        max-width: 160px;
-        padding: 10px 14px;
-        backdrop-filter: blur(20px);
-        -webkit-backdrop-filter: blur(20px);
-    }
-
-    .cycle-pill p {
-        font-size: 11px;
-    }
-
-    .pill-number {
-        width: 24px;
-        height: 24px;
-        line-height: 24px;
-        font-size: 12px;
-        margin-bottom: 6px;
-    }
-
-    .cycle-pill-2 {
-        right: 0px;
-    }
-
-    .cycle-pill-4 {
-        left: 0px;
-    }
-}
+/* Old cycle-pill styles removed (replaced by orbit design) */
 
 
 /* --- WIE SECTION (Science) --- */
@@ -3667,35 +3509,43 @@ footer {
 
 .impact-grid {
     display: flex;
-    gap: 32px;
-    /* Increased gap for better separation */
     padding-bottom: 20px;
-
-    /* Full Width Breakout */
     width: 100vw;
     margin-left: calc(50% - 50vw);
-    padding-left: 24px;
-    padding-right: 24px;
-
-    overflow-x: hidden;
-    /* Hide scrollbar completely */
+    overflow: hidden;
+    cursor: grab;
+    pointer-events: auto; /* Ensure events are received */
 }
 
-/* Marquee Track */
+.impact-grid:active {
+    cursor: grabbing;
+}
+
+/* Marquee Track - pure CSS infinite scroll */
 .marquee-track {
     display: flex;
     gap: 32px;
     width: max-content;
     padding-right: 32px;
-    /* GSAP takes over animation */
+    animation: scrollMarquee 40s linear infinite;
     will-change: transform;
+    user-select: none;
+    -webkit-user-drag: none;
+    position: relative;
+    z-index: 5;
+    pointer-events: auto; /* Ensure events are received */
 }
+
+.marquee-track.gsap-active {
+    animation: none !important;
+}
+
+/* Hover pause handled by GSAP */
 
 @keyframes scrollMarquee {
     0% {
         transform: translateX(0);
     }
-
     100% {
         transform: translateX(-50%);
     }
@@ -3716,6 +3566,9 @@ footer {
     flex-direction: column;
     flex: 0 0 380px;
     cursor: grab;
+    user-select: none;
+    -webkit-user-drag: none;
+    pointer-events: auto; /* Ensure events are received */
 }
 
 .impact-card:active {
@@ -5528,12 +5381,13 @@ input:checked+.slider:before {
 /* Mobile Fallbacks                          */
 /* ========================================= */
 
-.mobile-only-block { display: none; }
-.desktop-only-block { display: block; }
+.mobile-only-block, .mobile-only-flex { display: none; }
+.desktop-only-block, .desktop-only-flex { display: block; }
 
 @media (max-width: 767px) {
     .mobile-only-block { display: block; }
-    .desktop-only-block { display: none; }
+    .mobile-only-flex { display: flex; }
+    .desktop-only-block, .desktop-only-flex { display: none !important; }
 }
 
 .rollout-mobile-section,
@@ -5951,241 +5805,6 @@ input:checked+.slider:before {
     transform: translateY(1.2em);
 }
 
-/* ========================================= */
-/* Problem Sektion (Teufelskreis / Orbit)    */
-/* ========================================= */
-.cycle-orbit-wrapper {
-    position: relative;
-    width: 100%;
-    max-width: 900px;
-    /* Wider to accommodate side cards */
-    height: 440px;
-    /* Reduced from 600px */
-    margin: 40px auto;
-    /* Reduced margin */
-    display: flex;
-    justify-content: center;
-    align-items: center;
-}
-
-/* Background Ring */
-.orbit-ring-bg {
-    position: absolute;
-    width: 400px;
-    /* Reduced from 600px */
-    height: 400px;
-    border: 2px dashed rgba(0, 0, 0, 0.1);
-    border-radius: 50%;
-    animation: rotateRing 60s linear infinite;
-    pointer-events: none;
-}
-
-@keyframes rotateRing {
-    from {
-        transform: rotate(0deg);
-    }
-
-    to {
-        transform: rotate(360deg);
-    }
-}
-
-/* Central Core */
-.orbit-core {
-    position: absolute;
-    width: 130px;
-    /* Reduced from 160px */
-    height: 130px;
-    background: radial-gradient(circle at 30% 30%, #ff2d8f, #d11a70);
-    border-radius: 50%;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    text-align: center;
-    box-shadow: 0 0 50px rgba(255, 45, 143, 0.4);
-    z-index: 10;
-}
-
-.core-glare {
-    position: absolute;
-    top: 15%;
-    left: 20%;
-    width: 30%;
-    height: 20%;
-    background: rgba(255, 255, 255, 0.4);
-    border-radius: 50%;
-    filter: blur(4px);
-}
-
-.core-label {
-    color: white;
-    font-weight: 700;
-    font-size: 16px;
-    /* Slightly smaller */
-    line-height: 1.2;
-    z-index: 2;
-}
-
-/* Orbit Steps */
-.cycle-step {
-    position: absolute;
-    width: 240px;
-    /* Reduced from 280px */
-    transition: all 0.5s ease;
-    z-index: 20;
-    /* Ensure it's above Lightning (5) and Core (10) */
-}
-
-.step-glass {
-    background: rgba(255, 255, 255, 0.7);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    border: 1px solid rgba(255, 255, 255, 0.6);
-    padding: 18px;
-    /* Reduced padding */
-    border-radius: 16px;
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
-    text-align: center;
-    position: relative;
-    overflow: hidden;
-}
-
-.step-number {
-    position: absolute;
-    top: -8px;
-    left: 15px;
-    font-size: 32px;
-    /* Reduced */
-    font-weight: 800;
-    color: rgba(255, 45, 143, 0.1);
-    z-index: 0;
-}
-
-.step-title {
-    position: relative;
-    font-size: 17px;
-    /* Reduced */
-    margin-bottom: 6px;
-    z-index: 1;
-}
-
-.step-desc {
-    position: relative;
-    font-size: 13px;
-    /* Reduced */
-    color: #555;
-    z-index: 1;
-}
-
-/* Positioning - Adjusted for transparency overlaping */
-.step-1 {
-    top: 0;
-    left: 50%;
-    transform: translateX(-50%);
-}
-
-.step-2 {
-    top: 50%;
-    right: 5%;
-    transform: translateY(-50%);
-}
-
-/* Pulled in */
-.step-3 {
-    bottom: 0;
-    left: 50%;
-    transform: translateX(-50%);
-}
-
-.step-4 {
-    top: 50%;
-    left: 5%;
-    transform: translateY(-50%);
-}
-
-/* Pulled in */
-
-/* Mobile Responsiveness */
-@media (max-width: 768px) {
-    .cycle-orbit-wrapper {
-        height: auto;
-        flex-direction: column;
-        gap: 20px;
-        padding-top: 150px;
-        /* Reduced space */
-        margin: 40px auto;
-        max-width: 100%;
-    }
-
-    .orbit-ring-bg {
-        display: none;
-    }
-
-    .orbit-core {
-        top: 0;
-        position: absolute;
-        width: 120px;
-        height: 120px;
-    }
-
-    .core-label {
-        font-size: 14px;
-    }
-
-    .cycle-step {
-        position: relative;
-        width: 100%;
-        top: auto !important;
-        left: auto !important;
-        right: auto !important;
-        bottom: auto !important;
-        transform: none !important;
-    }
-}
-
-/* Lightning Effect */
-.orbit-lightning-svg {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    pointer-events: none;
-    z-index: 5;
-    /* Below Core (10) but above Ring */
-}
-
-.lightning-bolt {
-    stroke: #ff2d8f;
-    stroke-width: 2px;
-    filter: drop-shadow(0 0 8px #ff2d8f);
-    stroke-linecap: round;
-    stroke-linejoin: round;
-    transition: opacity 0.1s ease;
-}
-
-.lightning-bolt.active {
-    opacity: 1 !important;
-    animation: flashBolt 0.1s infinite alternate;
-}
-
-@keyframes flashBolt {
-    0% {
-        stroke-opacity: 1;
-        stroke-width: 2px;
-    }
-
-    50% {
-        stroke-opacity: 0.6;
-        stroke-width: 3px;
-    }
-
-    100% {
-        stroke-opacity: 0.8;
-        stroke-width: 1px;
-        filter: drop-shadow(0 0 12px #ffffff);
-    }
-}
 
 /* ROI Calculator Section */
 .roi-section {
@@ -6986,13 +6605,17 @@ input:checked+.slider:before {
         max-width: 100%;
         box-sizing: border-box;
     }
-    .roadmap-cta-btn {
+    .roadmap-cta-btn,
+    .roadmap-cta-btn:hover,
+    .roadmap-cta-btn:active,
+    .roadmap-cta-btn:focus,
+    .roadmap-cta-btn.glow-active {
         display: flex !important;
-        position: relative;
-        top: auto;
-        left: auto;
-        transform: none;
-        margin: 20px auto;
+        position: relative !important;
+        top: auto !important;
+        left: auto !important;
+        transform: none !important;
+        margin: 20px auto !important;
     }
     .roadmap-cta-content {
         width: 100% !important;
@@ -7631,8 +7254,10 @@ input:checked+.slider:before {
 .app-screen-intro-overlay h3 {
     margin-top: 4px;
     color: #1d1d1f;
+    font-family: 'Times New Roman', Times, serif;
     font-weight: 600;
     font-size: 18px;
+    letter-spacing: 0.5px;
 }
 
 /* ==========================================================================
@@ -8769,6 +8394,244 @@ input:checked+.slider:before {
     }
     .blog-article-hero {
         padding: 160px 24px 40px;
+    }
+}
+
+/* ==========================================================================
+   MOBILE MASTER FIXES (< 768px)
+   ========================================================================== */
+@media (max-width: 767px) {
+
+    /* --- HERO: proper vertical + horizontal centering --- */
+    .hero {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding-top: calc(var(--header-height) + 40px);
+        padding-bottom: 40px;
+        min-height: 100vh;
+        min-height: 100dvh;
+    }
+    .hero-content {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        margin: auto;
+        width: 90%;
+        max-width: 100%;
+    }
+    .hero-cta-group {
+        align-items: center;
+        justify-content: center;
+        width: 100%;
+    }
+
+    /* --- PROBLEM-SEKTION MOBILE --- */
+    .problem-mobile-section {
+        margin: 20px 0 40px;
+        padding: 0;
+    }
+    .problem-mobile-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+    }
+    .problem-mobile-card {
+        background: #fff;
+        border: 1px solid rgba(0, 0, 0, 0.06);
+        border-radius: 12px;
+        padding: 16px;
+        text-align: center;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        min-height: 120px;
+    }
+    .problem-mobile-stat {
+        display: block;
+        font-size: 1.1rem;
+        font-weight: 800;
+        color: #ef4444; /* Alert color */
+        margin-bottom: 4px;
+        font-family: var(--font-main);
+    }
+    .problem-mobile-text {
+        font-size: 0.75rem;
+        line-height: 1.3;
+        color: #111;
+        margin: 0 0 6px 0;
+        font-weight: 500;
+    }
+    .problem-mobile-source {
+        font-size: 0.6rem;
+        color: #999;
+        font-style: italic;
+    }
+
+    /* --- TEUFELSKREIS: HIDDEN ON MOBILE --- */
+    .cycle-orbit-wrapper {
+        display: none !important;
+    }
+
+    /* --- DATA-SAFE / TEE SECTION: stack, center, animate --- */
+    .data-safe-section {
+        padding: 60px 0;
+    }
+    .data-safe-header {
+        text-align: center;
+    }
+    .data-safe-visuals {
+        grid-template-columns: 1fr !important;
+        gap: 24px;
+    }
+    .vault-ui-container,
+    .ai-terminals-container {
+        width: 100%;
+    }
+    .data-safe-grid {
+        grid-template-columns: 1fr !important;
+        gap: 16px;
+    }
+    .data-safe-title {
+        font-size: clamp(28px, 6vw, 42px);
+    }
+    .tee-badge {
+        font-size: 0.65rem;
+    }
+    .tee-check {
+        stroke-dashoffset: 0;
+    }
+    .bracket-left,
+    .bracket-right {
+        stroke-dashoffset: 0;
+    }
+    .safe-card {
+        padding: 24px;
+        text-align: center;
+    }
+    .safe-card .safe-icon-box {
+        margin-left: auto;
+        margin-right: auto;
+    }
+    .safe-card h3 {
+        text-align: center;
+    }
+    .safe-card p {
+        text-align: center;
+    }
+    .terminal-card {
+        text-align: left;
+    }
+
+    /* --- STOISCHE TRIAS: center CTA + roadmap text --- */
+    .roadmap-header {
+        text-align: center;
+    }
+    .roadmap-header h2 {
+        font-size: 1.8rem;
+    }
+    .roadmap-step-content {
+        text-align: center;
+    }
+    .roadmap-cta-btn,
+    .roadmap-cta-btn:hover,
+    .roadmap-cta-btn:active,
+    .roadmap-cta-btn:focus,
+    .roadmap-cta-btn.glow-active {
+        display: flex !important;
+        position: relative !important;
+        top: auto !important;
+        left: auto !important;
+        transform: none !important;
+        margin: 24px auto !important;
+        width: fit-content;
+    }
+    .roadmap-cta-content {
+        text-align: center;
+    }
+    .roadmap-cta-content .roadmap-title,
+    .roadmap-cta-content .roadmap-desc {
+        text-align: center;
+    }
+
+    /* --- IMPACT CAROUSEL: native horizontal scroll --- */
+    .impact-section {
+        overflow: visible;
+        margin-top: 40px;
+    }
+    .impact-grid {
+        overflow: hidden !important; /* Disable native scroll for GSAP */
+        width: 100%;
+        margin-left: 0;
+        padding: 0 0 16px 0;
+    }
+    .impact-grid::-webkit-scrollbar {
+        display: none;
+    }
+    .impact-grid:hover .marquee-track {
+        animation-play-state: running;
+    }
+    .marquee-track {
+        display: flex !important;
+        gap: 16px;
+        width: max-content !important;
+        padding: 0 16px;
+        will-change: transform;
+        touch-action: pan-y; /* Allow vertical scroll while dragging horizontally */
+        user-select: none;
+        -webkit-user-drag: none;
+        position: relative;
+        z-index: 5;
+    }
+    .impact-card {
+        flex: 0 0 82vw !important;
+        max-width: 340px;
+        scroll-snap-align: center;
+        cursor: grab; /* Enable grab cursor on mobile too */
+    }
+    .marquee-track .impact-card:nth-child(n+4) {
+        display: flex; /* Show all cards for infinite loop */
+    }
+    .impact-card-image {
+        height: 180px;
+    }
+    .impact-card-content {
+        padding: 20px;
+    }
+
+    /* --- ROI CALCULATOR --- */
+    .b2b-roi-current-val {
+        font-size: 2rem;
+        text-align: center;
+    }
+    .b2b-roi-label {
+        text-align: center;
+    }
+    .roi-controls-header {
+        justify-content: center;
+    }
+    .roi-trust-badges {
+        justify-content: center;
+    }
+
+    /* --- PRICING --- */
+    .pricing-glass-wrap {
+        padding: 24px 16px;
+    }
+    .pricing-orb {
+        display: none;
+    }
+
+    /* --- SECTION HEADERS: center on mobile --- */
+    .section-header {
+        text-align: center;
+    }
+    .section-header h2 {
+        font-size: 1.8rem;
     }
 }
 

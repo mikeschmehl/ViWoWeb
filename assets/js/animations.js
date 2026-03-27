@@ -213,142 +213,62 @@ document.addEventListener("DOMContentLoaded", () => {
             });
         }
 
-        // --- 3. Interactive Impact Marquee (Seamless Native) ---
-        const marqueeCards = gsap.utils.toArray('.impact-grid .impact-card');
-        if (marqueeCards.length > 0) {
-            
-            // GSAP Official Helper Function for seamless horizontal loops
-            function horizontalLoop(items, config) {
-                items = gsap.utils.toArray(items);
-                config = config || {};
-                let tl = gsap.timeline({repeat: config.repeat, paused: config.paused, defaults: {ease: "none"}, onReverseComplete: () => tl.totalTime(tl.rawTime() + tl.duration() * 100)}),
-                    length = items.length,
-                    startX = items[0].offsetLeft,
-                    times = [],
-                    widths = [],
-                    xPercents = [],
-                    curIndex = 0,
-                    pixelsPerSecond = (config.speed || 1) * 100,
-                    snap = config.snap === false ? v => v : gsap.utils.snap(config.snap || 1), // some browsers shift by a fraction of a pixel
-                    totalWidth, curX, distanceToStart, distanceToLoop, item, i;
-                
-                gsap.set(items, { // convert "x" to "xPercent" to make things responsive
-                    xPercent: (i, el) => {
-                        let w = widths[i] = parseFloat(gsap.getProperty(el, "width", "px"));
-                        xPercents[i] = snap(parseFloat(gsap.getProperty(el, "x", "px")) / w * 100 + gsap.getProperty(el, "xPercent"));
-                        return xPercents[i];
+        // --- 3. Impact Marquee with GSAP Draggable & Infinite Loop ---
+        const marqueeTrack = document.querySelector('.marquee-track');
+        const impactGrid = document.querySelector('.impact-grid');
+
+        if (marqueeTrack && impactGrid) {
+            marqueeTrack.classList.add('gsap-active');
+
+            const initMarquee = () => {
+                const totalWidth = marqueeTrack.scrollWidth;
+                const halfWidth = totalWidth / 2;
+
+                if (halfWidth <= 0) {
+                    setTimeout(initMarquee, 500);
+                    return;
+                }
+
+                // Create the loop tween
+                const loop = gsap.to(marqueeTrack, {
+                    x: -halfWidth,
+                    duration: 50,
+                    ease: "none",
+                    repeat: -1,
+                    modifiers: {
+                        x: gsap.utils.unitize(x => parseFloat(x) % halfWidth)
                     }
                 });
-                
-                gsap.set(items, {x: 0});
-                totalWidth = items[length-1].offsetLeft + xPercents[length-1] / 100 * widths[length-1] - startX + items[length-1].offsetWidth * gsap.getProperty(items[length-1], "scaleX") + (parseFloat(config.paddingRight) || 0);
 
-                for (i = 0; i < length; i++) {
-                    item = items[i];
-                    curX = xPercents[i] / 100 * widths[i];
-                    distanceToStart = item.offsetLeft + curX - startX;
-                    distanceToLoop = distanceToStart + widths[i] * gsap.getProperty(item, "scaleX");
-                    tl.to(item, {xPercent: snap((curX - distanceToLoop) / widths[i] * 100), duration: distanceToLoop / pixelsPerSecond}, 0)
-                      .fromTo(item, {xPercent: snap((curX - distanceToLoop + totalWidth) / widths[i] * 100)}, {xPercent: xPercents[i], duration: (curX - distanceToStart + totalWidth - distanceToLoop) / pixelsPerSecond, immediateRender: false}, distanceToLoop / pixelsPerSecond)
-                      .add("label" + i, distanceToStart / pixelsPerSecond);
-                    times[i] = distanceToStart / pixelsPerSecond;
-                }
-                
-                function toIndex(index, vars) {
-                    vars = vars || {};
-                    (Math.abs(index - curIndex) > length / 2) && (index += index > curIndex ? -length : length); // always go in the shortest direction
-                    let newIndex = gsap.utils.wrap(0, length, index),
-                        time = times[newIndex];
-                    if (time > tl.time() !== index > curIndex) { // if we're wrapping the timeline's playhead, make the proper adjustments
-                        vars.modifiers = {time: gsap.utils.wrap(0, tl.duration())};
-                        time += tl.duration() * (index > curIndex ? 1 : -1);
+                // Make it draggable
+                Draggable.create(marqueeTrack, {
+                    type: "x",
+                    inertia: true,
+                    allowNativeTouchScrolling: true,
+                    dragClickables: true,
+                    onPress: () => {
+                        loop.pause();
+                        impactGrid.style.cursor = 'grabbing';
+                    },
+                    onRelease: () => {
+                        impactGrid.style.cursor = 'grab';
+                        gsap.delayedCall(1, () => loop.play());
+                    },
+                    onDrag: function() {
+                        gsap.set(this.target, { x: this.x % halfWidth });
+                    },
+                    onThrowUpdate: function() {
+                        gsap.set(this.target, { x: this.x % halfWidth });
                     }
-                    curIndex = newIndex;
-                    vars.overwrite = true;
-                    return tl.tweenTo(time, vars);
-                }
-                
-                tl.next = vars => toIndex(curIndex+1, vars);
-                tl.previous = vars => toIndex(curIndex-1, vars);
-                tl.current = () => curIndex;
-                tl.toIndex = (index, vars) => toIndex(index, vars);
-                tl.times = times;
-                tl.progress(1, true).progress(0, true); // pre-render for performance
-                
-                if (config.reversed) {
-                  tl.vars.onReverseComplete();
-                  tl.reverse();
-                }
-                
-                if (config.draggable && typeof(Draggable) === "function") {
-                    let proxy = document.createElement("div"),
-                        wrap = gsap.utils.wrap(0, 1),
-                        ratio, startProgress, draggable, dragSnap, roundFactor,
-                        align = () => tl.progress(wrap(startProgress + (draggable.startX - draggable.x) * ratio)),
-                        syncIndex = () => tl.closestIndex(true);
-                    typeof(InertiaPlugin) === "undefined" && (config.inertia = false);
-                    draggable = Draggable.create(proxy, {
-                        trigger: items[0].parentNode,
-                        type: "x",
-                        onPress() {
-                            startProgress = tl.progress();
-                            tl.progress(0); // clear bounds
-                            populateWidths(); // ensure accurate dimensions
-                            totalWidth = getTotalWidth();
-                            ratio = 1 / totalWidth;
-                            dragSnap = totalWidth / items.length;
-                            roundFactor = Math.pow(10, ((dragSnap + "").split(".")[1] || "").length);
-                            tl.progress(startProgress); // restore state
-                        },
-                        onDrag: align,
-                        onThrowUpdate: align,
-                        inertia: true,
-                        snap: value => {
-                            let n = Math.round(parseFloat(value) / dragSnap) * dragSnap * roundFactor;
-                            return (n - n % 1) / roundFactor;
-                        },
-                        onRelease() {
-                            if (!config.inertia) syncIndex();
-                        }
-                    })[0];
-                    tl.draggable = draggable;
-                }
-                return tl;
-                
-                // helper functions inside
-                function populateWidths() {
-                    items.forEach((el, i) => {
-                        widths[i] = parseFloat(gsap.getProperty(el, "width", "px"));
-                        xPercents[i] = snap(parseFloat(gsap.getProperty(el, "x", "px")) / widths[i] * 100 + gsap.getProperty(el, "xPercent"));
-                    });
-                }
-                function getTotalWidth() {
-                    let length = items.length;
-                    return items[length-1].offsetLeft + xPercents[length-1] / 100 * widths[length-1] - startX + items[length-1].offsetWidth * gsap.getProperty(items[length-1], "scaleX") + (parseFloat(config.paddingRight) || 0);
-                }
-            }
+                });
 
-            const loop = horizontalLoop(marqueeCards, {
-                paused: false,
-                repeat: -1,
-                speed: 0.8,
-                draggable: true,
-                paddingRight: 32
-            });
-            
-            let hoverTimeout = null;
-            marqueeCards.forEach(card => {
-                card.addEventListener("mouseenter", () => {
-                    clearTimeout(hoverTimeout);
-                    gsap.to(loop, { timeScale: 0, duration: 0.5, ease: "power2.out", overwrite: true });
-                });
-                card.addEventListener("mouseleave", () => {
-                    clearTimeout(hoverTimeout);
-                    hoverTimeout = setTimeout(() => {
-                        gsap.to(loop, { timeScale: 1, duration: 0.5, ease: "power2.in", overwrite: true });
-                    }, 100);
-                });
-            });
+                // Hover pause (desktop)
+                impactGrid.addEventListener('mouseenter', () => loop.pause());
+                impactGrid.addEventListener('mouseleave', () => loop.play());
+            };
+
+            if (document.readyState === 'complete') initMarquee();
+            else window.addEventListener('load', initMarquee);
         }
 
         // --- 4. Card Stack Peel (Rollout) ---
@@ -443,66 +363,6 @@ document.addEventListener("DOMContentLoaded", () => {
             horizonTl.to({}, { duration: 1.5 });
         }
 
-        // --- 6. Safe Card SVG Draw-In on Scroll ---
-        const safeCards = gsap.utils.toArray('.data-safe-grid .safe-card');
-        if (safeCards.length > 0) {
-            ScrollTrigger.create({
-                trigger: '.data-safe-grid',
-                start: 'top 80%',
-                once: true,
-                onEnter: () => {
-                    // TEE shield check draw
-                    gsap.to('.tee-check', { strokeDashoffset: 0, duration: 0.8, delay: 0.3, ease: 'power2.out' });
-                    // Code brackets draw
-                    gsap.to('.bracket-left', { strokeDashoffset: 0, duration: 0.5, delay: 0.5, ease: 'power2.out' });
-                    gsap.to('.bracket-right', { strokeDashoffset: 0, duration: 0.5, delay: 0.7, ease: 'power2.out' });
-                    // Cards stagger fade-in
-                    gsap.from(safeCards, {
-                        y: 30, opacity: 0, duration: 0.6,
-                        stagger: 0.15, ease: 'power2.out'
-                    });
-                }
-            });
-        }
-
-        // --- 5. Terminal Code Block Typewriter Effect ---
-        const typewriterBlocks = document.querySelectorAll('[data-typewriter]');
-        typewriterBlocks.forEach(block => {
-            const lines = block.querySelectorAll('.typewriter-line');
-            if (!lines.length) return;
-
-            ScrollTrigger.create({
-                trigger: block,
-                start: "top 80%",
-                once: true,
-                onEnter: () => {
-                    let totalDelay = 0;
-                    lines.forEach((line, i) => {
-                        const fullText = line.dataset.text || '';
-                        line.textContent = '';
-                        const startDelay = totalDelay;
-
-                        setTimeout(() => {
-                            line.classList.add('typing');
-                            let charIndex = 0;
-                            const speed = 30;
-                            const interval = setInterval(() => {
-                                line.textContent = fullText.slice(0, charIndex + 1);
-                                charIndex++;
-                                if (charIndex >= fullText.length) {
-                                    clearInterval(interval);
-                                    line.classList.remove('typing');
-                                    line.classList.add('done');
-                                }
-                            }, speed);
-                        }, startDelay);
-
-                        totalDelay += fullText.length * 30 + 200;
-                    });
-                }
-            });
-        });
-
         return () => {};
     });
 
@@ -510,9 +370,70 @@ document.addEventListener("DOMContentLoaded", () => {
     // MOBILE ONLY ANIMATIONS (< 768px)
     // -----------------------------------------------------------------
     mm.add("(max-width: 767px)", () => {
-        // Mobile fallback animations here if needed
 
-        return () => { };
+
+        return () => {};
+    });
+
+    // -----------------------------------------------------------------
+    // ALL DEVICES: TEE Section + Typewriter (shared animations)
+    // -----------------------------------------------------------------
+
+    // Safe Card SVG Draw-In on Scroll
+    const safeCards = gsap.utils.toArray('.data-safe-grid .safe-card');
+    if (safeCards.length > 0) {
+        ScrollTrigger.create({
+            trigger: '.data-safe-grid',
+            start: 'top 80%',
+            once: true,
+            onEnter: () => {
+                gsap.to('.tee-check', { strokeDashoffset: 0, duration: 0.8, delay: 0.3, ease: 'power2.out' });
+                gsap.to('.bracket-left', { strokeDashoffset: 0, duration: 0.5, delay: 0.5, ease: 'power2.out' });
+                gsap.to('.bracket-right', { strokeDashoffset: 0, duration: 0.5, delay: 0.7, ease: 'power2.out' });
+                gsap.from(safeCards, {
+                    y: 30, opacity: 0, duration: 0.6,
+                    stagger: 0.15, ease: 'power2.out'
+                });
+            }
+        });
+    }
+
+    // Terminal Code Block Typewriter Effect
+    const typewriterBlocks = document.querySelectorAll('[data-typewriter]');
+    typewriterBlocks.forEach(block => {
+        const lines = block.querySelectorAll('.typewriter-line');
+        if (!lines.length) return;
+
+        ScrollTrigger.create({
+            trigger: block,
+            start: "top 80%",
+            once: true,
+            onEnter: () => {
+                let totalDelay = 0;
+                lines.forEach((line, i) => {
+                    const fullText = line.dataset.text || '';
+                    line.textContent = '';
+                    const startDelay = totalDelay;
+
+                    setTimeout(() => {
+                        line.classList.add('typing');
+                        let charIndex = 0;
+                        const speed = 30;
+                        const interval = setInterval(() => {
+                            line.textContent = fullText.slice(0, charIndex + 1);
+                            charIndex++;
+                            if (charIndex >= fullText.length) {
+                                clearInterval(interval);
+                                line.classList.remove('typing');
+                                line.classList.add('done');
+                            }
+                        }, speed);
+                    }, startDelay);
+
+                    totalDelay += fullText.length * 30 + 200;
+                });
+            }
+        });
     });
 
 });

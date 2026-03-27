@@ -260,52 +260,6 @@ if (typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined') {
             }
         });
     }
-
-    const cycleWrapper = document.querySelector('.cycle-wrapper');
-    const benefitsGrid = document.querySelector('.benefits-grid');
-    const sectionHeader = document.querySelector('#why .section-header');
-    const roadmapSection = document.querySelector('#how');
-
-    if (cycleWrapper && benefitsGrid) {
-        gsap.set(cycleWrapper, { transformOrigin: "center top", overflow: "hidden" });
-        const cycleHeight = cycleWrapper.offsetHeight;
-
-        const tl = gsap.timeline({
-            scrollTrigger: {
-                id: "why-pin",
-                trigger: "#why",
-                start: "top top+=80",
-                end: "+=800",
-                scrub: 1,
-                pin: true,
-                refreshPriority: 4,
-                invalidateOnRefresh: true
-            }
-        });
-
-        tl.to(cycleWrapper, {
-            height: 0,
-            opacity: 0,
-            marginBottom: 0,
-            marginTop: 0,
-            scale: 0.8,
-            duration: 1,
-            ease: "none"
-        })
-            .to(cycleWrapper.querySelector('.cycle-container'), {
-                scale: 0.5,
-                duration: 1,
-                ease: "none"
-            }, "<");
-
-        if (roadmapSection) {
-            tl.to(roadmapSection, {
-                marginTop: -cycleHeight,
-                duration: 1,
-                ease: "none"
-            }, "<");
-        }
-    }
 }
 
 // Slider Logic
