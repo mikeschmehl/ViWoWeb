@@ -1,0 +1,13 @@
+{
+  "name": "viwo-web",
+  "version": "1.0.0",
+  "description": "ViWo (Vital Workflow) Web Experience",
+  "main": "index.html",
+  "scripts": {
+    "start": "serve .",
+    "dev": "vercel dev"
+  },
+  "dependencies": {
+    "@vercel/blob": "latest"
+  }
+}

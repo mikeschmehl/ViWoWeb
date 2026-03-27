@@ -39,11 +39,10 @@
 
 @media (min-width: 768px) {
     .hero {
-        /* Set to 3:2 aspect ratio on larger screens */
-        aspect-ratio: 3 / 2;
-        min-height: auto;
-        /* Prevent it from getting absurdly tall on ultra-wide screens */
-        max-height: 85vh;
+        /* Full-screen hero on larger screens */
+        min-height: 100vh;
+        height: 100vh;
+        max-height: none;
     }
 }
 
